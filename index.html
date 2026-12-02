@@ -56,6 +56,28 @@
   .buybtn:active{transform:scale(.95)}
   .invgrid{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
   .invchip{background:#fff;border:2px solid #d9c491;border-radius:10px;padding:6px 10px;font-size:14px;font-weight:700}
+  /* ---------- Batch 5: volume sliders + small-screen fit pass ---------- */
+  .shoprow .inf{min-width:0}
+  .volrow{display:flex;align-items:center;gap:10px;margin:7px 0}
+  .volrow label{flex:0 0 118px;font-weight:700;font-size:14px}
+  .volrow input[type=range]{flex:1;min-width:0;accent-color:#55853a;height:28px}
+  .volrow b{flex:0 0 44px;text-align:right;font-size:14px}
+  #title .saveSum{display:none;margin-top:14px;background:rgba(255,255,255,.6);border:2px solid #7a5230;border-radius:12px;padding:8px 14px;font-weight:700;color:#3d5a2a;font-size:15px;max-width:92vw}
+  @media (max-width:480px){
+    #hud{gap:4px;padding:6px;flex-wrap:wrap}
+    .pill{font-size:12px;padding:3px 6px}
+    .pill small{font-size:9.5px}
+    #stamWrap{width:72px}
+    .hbtn{font-size:14px;padding:4px 6px}
+    .tool{width:50px;height:50px;font-size:20px;border-radius:13px}
+    .tool span{font-size:9px}
+    #toolbar{gap:5px;bottom:8px}
+    .panel{padding:14px}
+    .panel h2{font-size:20px}
+    .buybtn{padding:8px 10px;font-size:14px}
+    .toast{font-size:13.5px;padding:7px 12px}
+    .volrow label{flex-basis:96px;font-size:13px}
+  }
   /* ---------- Title ---------- */
   #title{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(180deg,#aee3ff 0%,#cdeeb0 55%,#8fce6e 100%);padding:20px;text-align:center}
   #title h1{font-size:clamp(44px,11vw,76px);color:#2f5d23;text-shadow:0 3px 0 #fff,0 7px 18px rgba(0,0,0,.25);letter-spacing:1px}
@@ -72,7 +94,7 @@
   <div id="hud" style="display:none">
     <div class="pill" id="datePill">🌸 Spring · Day 1<small id="clockTxt">6:00 AM · ☀️ Sunny</small></div>
     <div class="pill">🪙 <span id="goldTxt">500</span><small>gold</small></div>
-    <div class="pill" id="stamWrap">⚡ Stamina<small><span id="stamTxt">100</span>/100</small><div id="stamBarOuter"><div id="stamBar"></div></div></div>
+    <div class="pill" id="stamWrap">⚡ Stamina<small><span id="stamTxt">100</span>/<span id="stamMax">100</span></small><div id="stamBarOuter"><div id="stamBar"></div></div></div>
     <div class="spacer"></div>
     <button class="hbtn" id="invBtn" title="Backpack (B)">🎒</button>
     <button class="hbtn" id="musBtn" title="Music (M)">🎵</button>
@@ -94,11 +116,68 @@
     <button class="bigbtn grey" id="shopClose">Done shopping</button>
   </div></div>
 
+  <!-- DIALOGUE PANEL -->
+  <div class="overlay" id="dlgOv"><div class="panel">
+    <h2 id="dlgName">Villager</h2>
+    <p id="dlgHearts" style="font-size:17px"></p>
+    <p id="dlgLine" style="margin:8px 0;font-style:italic"></p>
+    <div id="dlgQuest"></div>
+    <h3>🎁 Give a gift <small id="dlgGiftNote" style="color:#7a6a4a"></small></h3>
+    <div class="invgrid" id="dlgGifts"></div>
+    <button class="bigbtn grey" id="dlgClose">Bye for now</button>
+  </div></div>
+
+  <!-- KITCHEN / COOKING PANEL -->
+  <div class="overlay" id="cookOv"><div class="panel">
+    <h2>🍳 Farmhouse Kitchen</h2>
+    <p>The stove hums a little tune of its own. Cook something tasty — dishes restore ⚡ stamina, make wonderful gifts, and ship for more than the raw bits!</p>
+    <div id="cookRows"></div>
+    <button class="bigbtn grey" id="cookClose">Back outside</button>
+  </div></div>
+
+  <!-- ANIMAL PEN PANEL -->
+  <div class="overlay" id="animalOv"><div class="panel">
+    <h2>🐔 Animal Pen</h2>
+    <p id="animalSummary"></p>
+    <div id="animalRows"></div>
+    <div id="produceRow"></div>
+    <button class="bigbtn grey" id="animalClose">Back outside</button>
+  </div></div>
+
+  <!-- HOUSE PANEL (Batch 4) -->
+  <div class="overlay" id="houseOv"><div class="panel">
+    <h2>🏠 Your House</h2>
+    <p id="houseSummary"></p>
+    <div id="houseRows"></div>
+    <h3>🎀 Decorations — tap to show / hide at its spot</h3>
+    <div id="houseDecor"></div>
+    <button class="bigbtn" id="houseSleep">🌙 Sleep Until Morning</button>
+    <button class="bigbtn alt" id="houseCook">🍳 Open the Kitchen</button>
+    <button class="bigbtn grey" id="houseClose">Back outside</button>
+  </div></div>
+
+  <!-- COLLECTION PANEL (Batch 4) -->
+  <div class="overlay" id="collOv"><div class="panel">
+    <h2>📖 Valley Collection Log — Museum Shelf</h2>
+    <p id="collSummary"></p>
+    <div id="collRows"></div>
+    <button class="bigbtn grey" id="collClose">Back outside</button>
+  </div></div>
+
+  <!-- FESTIVAL PANEL (Batch 4) -->
+  <div class="overlay" id="festOv"><div class="panel">
+    <h2 id="festTitle">🎉 Festival</h2>
+    <p id="festSummary"></p>
+    <div id="festRows"></div>
+    <button class="bigbtn grey" id="festClose">Back to the festival</button>
+  </div></div>
+
   <!-- INVENTORY PANEL -->
   <div class="overlay" id="invOv"><div class="panel">
     <h2>🎒 Backpack</h2>
     <h3>🌰 Seeds</h3><div class="invgrid" id="invSeeds"></div>
     <h3>🥕 Produce &amp; goods</h3><div class="invgrid" id="invProd"></div>
+    <h3>🍽️ Eat a dish</h3><div class="invgrid" id="invEat"></div>
     <p style="margin-top:10px">Tip: stand by the wooden <b>Shipping Bin</b> next to your house and press USE to ship produce — it sells overnight! 🌙</p>
     <button class="bigbtn grey" id="invClose">Close</button>
   </div></div>
@@ -108,11 +187,23 @@
     <h2>⏸️ Paused — Sproutvale</h2>
     <button class="bigbtn" id="saveBtn">💾 Save Game</button>
     <button class="bigbtn alt" id="sleepBtn">🌙 Sleep Until Morning</button>
+    <h3>🔊 Sound Settings</h3>
+    <div class="volrow"><label for="musicVol">🎵 Music volume</label><input type="range" id="musicVol" min="0" max="100" step="1" value="100"><b id="musicVolVal">100%</b></div>
+    <div class="volrow"><label for="sfxVol">🔔 SFX volume</label><input type="range" id="sfxVol" min="0" max="100" step="1" value="100"><b id="sfxVolVal">100%</b></div>
+    <p id="pauseWeather" style="margin-top:8px"></p>
+    <h3>💛 Friends of the Valley</h3>
+    <div id="friendList"></div>
+    <h3>📋 Quests</h3>
+    <div id="questList"></div>
+    <h3>📊 Your Valley Story — Stats</h3>
+    <div id="statsList"></div>
+    <h3>🏆 Achievements</h3>
+    <div id="achList"></div>
     <h3>🕹️ Controls</h3>
     <ul>
       <li><b>Move:</b> WASD / Arrow keys, or the on-screen joystick (touch)</li>
       <li><b>Use tool / interact:</b> E or Space, or the big USE button</li>
-      <li><b>Tools:</b> keys 1–5 or tap the toolbar</li>
+      <li><b>Tools:</b> keys 1–6 or tap the toolbar</li>
       <li><b>Backpack:</b> B &nbsp;·&nbsp; <b>Music:</b> M &nbsp;·&nbsp; <b>Pause:</b> Esc</li>
     </ul>
     <h3>🌾 How to farm</h3>
@@ -121,6 +212,19 @@
       <li>Watered crops grow overnight. Sleep at your house door 🌙</li>
       <li>Harvest with the <b>Hand</b>, then ship produce at the bin by your house</li>
       <li>Buy more seeds at the village shop (east side) 🛒</li>
+    </ul>
+    <h3>🎣🍳 Batch 3 — Pond, Kitchen &amp; Pens</h3>
+    <ul>
+      <li><b>Fish:</b> pick the 🎣 Rod, stand at the pond dock (south), press USE to cast — when the <b>!</b> bites, press USE, then stop the marker in the green zone!</li>
+      <li><b>Cook:</b> USE the 🍳 stove by the house → cook dishes → eat them from your 🎒 backpack for stamina, gift them, or ship them</li>
+      <li><b>Forage:</b> sparkling ✨ finds pop up daily near trees &amp; trails — walk up and press USE</li>
+      <li><b>Animals:</b> buy chickens &amp; a cow at the shop, pet + feed them daily at the pen (east of the plot), collect eggs &amp; milk in the morning</li>
+    </ul>
+    <h3>🎉 Festivals &amp; 🔧 Tool Upgrades</h3>
+    <ul>
+      <li><b>Festivals:</b> one each season at the village square — 🌸 Flower Dance (Spring 14, dance with a friend), ☀️ Sun Fair ring toss (Summer 14), 🍂 Harvest Fair crop contest (Fall 21), 🏮 Winter Lights (Winter 21, light all 5 lanterns). Prizes, gold &amp; friendship!</li>
+      <li><b>Tool upgrades (shop 🔧 section):</b> ⛏️ Hoe Lv2 tills 3 tiles in a row, 🚿 Can Lv2 waters 3 tiles in a row, 🎣 Golden Rod makes the fishing catch zone much bigger — one-time buys, yours forever</li>
+      <li><b>Sound:</b> music &amp; SFX volume sliders live in this pause menu (above) and save automatically 🔊</li>
     </ul>
     <button class="bigbtn grey" id="pauseClose">Back to the valley</button>
   </div></div>
@@ -133,14 +237,15 @@
       <button class="bigbtn" id="newBtn">🌱 New Game</button>
       <button class="bigbtn alt" id="contBtn">📂 Continue</button>
     </div>
-    <div class="foot">Batch 1 · Spring is here · sound on for the gentle tunes 🎵</div>
+    <div class="saveSum" id="saveSummary"></div>
+    <div class="foot">Batch 5 · Sproutvale complete 🌻 · sound on for the gentle tunes 🎵</div>
   </div>
 
 </div></div>
 <script>
 'use strict';
 /* ================================================================
-   SPROUTVALE — Batch 1: engine, world, day cycle, farming core
+   SPROUTVALE — Batch 5 (FINAL): tool upgrades, volume settings, fit pass (on the Batch 1-4 engine)
    Single file · zero dependencies · offline · localStorage save
    ================================================================ */
 const SAVE_KEY='sproutvale_save_v1';
@@ -152,7 +257,147 @@ const CROPS={
   parsnip:   {name:'Parsnip',   emoji:'🥕', seedEmoji:'🌰', season:'Spring', seedCost:20,  sell:35,  growDays:4, color:'#f3e5c0', leaf:'#5da24a'},
   potato:    {name:'Potato',    emoji:'🥔', seedEmoji:'🌰', season:'Spring', seedCost:50,  sell:80,  growDays:6, color:'#c89b6a', leaf:'#4e9440'},
   strawberry:{name:'Strawberry',emoji:'🍓', seedEmoji:'🌰', season:'Spring', seedCost:100, sell:120, growDays:8, color:'#e83e56', leaf:'#3f9142', regrow:2},
+  corn:      {name:'Corn',      emoji:'🌽', seedEmoji:'🌰', season:'Summer', seedCost:150, sell:50,  growDays:14, color:'#ffd94d', leaf:'#4e9440', regrow:4},
+  melon:     {name:'Melon',     emoji:'🍈', seedEmoji:'🌰', season:'Summer', seedCost:80,  sell:250, growDays:12, color:'#a8e063', leaf:'#3f9142'},
+  tomato:    {name:'Tomato',    emoji:'🍅', seedEmoji:'🌰', season:'Summer', seedCost:50,  sell:105, growDays:9, color:'#e8452c', leaf:'#4e9440', regrow:3},
+  pumpkin:   {name:'Pumpkin',   emoji:'🎃', seedEmoji:'🌰', season:'Fall', seedCost:100, sell:320, growDays:13, color:'#f07f2e', leaf:'#5da24a'},
+  carrot:    {name:'Carrot',    emoji:'🥕', seedEmoji:'🌰', season:'Fall', seedCost:30,  sell:55,  growDays:7, color:'#f58a2e', leaf:'#5da24a'},
+  wheat:     {name:'Wheat',     emoji:'🌾', seedEmoji:'🌰', season:'Fall', alsoSeason:'Summer', seedCost:10, sell:25, growDays:4, color:'#e8c85a', leaf:'#b5a254'},
 };
+function cropSeasons(c){ return c.alsoSeason?[c.season,c.alsoSeason]:[c.season]; }
+function cropInSeason(id,season){ return cropSeasons(CROPS[id]).includes(season); }
+/* ---------------- Batch 3 data: fish, forage, goods, recipes ---------------- */
+const FISH={ // weight = rarity in its season pool; zone/speed = timing-bar difficulty
+  sunfish:      {name:'Sunfish',      emoji:'🐟', sell:40,  seasons:['Spring','Summer'], weight:40, zone:0.34, speed:0.9},
+  brook_trout:  {name:'Brook Trout',  emoji:'🐠', sell:90,  seasons:['Spring'],          weight:25, zone:0.28, speed:1.1},
+  catfish:      {name:'Catfish',      emoji:'🐡', sell:75,  seasons:['Spring','Summer','Fall'], weight:25, zone:0.24, speed:1.2},
+  bass:         {name:'Bass',         emoji:'🐟', sell:110, seasons:['Summer'],          weight:25, zone:0.22, speed:1.35},
+  rainbow_trout:{name:'Rainbow Trout',emoji:'🐠', sell:130, seasons:['Summer'],          weight:15, zone:0.18, speed:1.5},
+  salmon:       {name:'Salmon',       emoji:'🐠', sell:150, seasons:['Fall'],            weight:20, zone:0.20, speed:1.45},
+  ice_pike:     {name:'Ice Pike',     emoji:'🐟', sell:140, seasons:['Winter'],          weight:100, zone:0.22, speed:1.3},
+};
+const FORAGE={ // DESIGN §9 seasonal forage
+  wildflower:{name:'Wildflowers', emoji:'💐', sell:40, season:'Spring'},
+  daffodil:  {name:'Daffodil',    emoji:'🌼', sell:30, season:'Spring'},
+  berries:   {name:'Berries',     emoji:'🫐', sell:45, season:'Summer'},
+  sweet_pea: {name:'Sweet Pea',   emoji:'🌸', sell:35, season:'Summer'},
+  mushroom:  {name:'Mushrooms',   emoji:'🍄', sell:60, season:'Fall'},
+  hazelnut:  {name:'Hazelnut',    emoji:'🌰', sell:50, season:'Fall'},
+  holly:     {name:'Holly',       emoji:'🌿', sell:40, season:'Winter'},
+  winter_root:{name:'Winter Root',emoji:'🍠', sell:55, season:'Winter'},
+};
+const GOODS={
+  egg: {name:'Egg',  emoji:'🥚', sell:50},
+  milk:{name:'Milk', emoji:'🥛', sell:90},
+};
+const RECIPES={ // needs may include anyfish:1 (any one fish from the backpack)
+  parsnip_soup:  {name:'Parsnip Soup',   emoji:'🍲', needs:{parsnip:2},              sell:90,  stamina:35},
+  fried_egg:     {name:'Fried Egg',      emoji:'🍳', needs:{egg:1},                  sell:70,  stamina:25},
+  valley_omelette:{name:'Valley Omelette',emoji:'🍳', needs:{egg:2},                 sell:130, stamina:45},
+  grilled_fish:  {name:'Grilled Fish',   emoji:'🍢', needs:{anyfish:1},              sell:120, stamina:50},
+  strawberry_jam:{name:'Strawberry Jam', emoji:'🍓', needs:{strawberry:2},           sell:160, stamina:20},
+  cornbread:     {name:'Cornbread',      emoji:'🍞', needs:{corn:1,wheat:1},         sell:110, stamina:40},
+  pumpkin_pie:   {name:'Pumpkin Pie',    emoji:'🥧', needs:{pumpkin:1,egg:1,milk:1}, sell:400, stamina:60},
+};
+/* Unified item registry: every backpack/shipping/gift item resolves here */
+const ITEMS={};
+for(const id of Object.keys(CROPS)) ITEMS[id]=CROPS[id];
+for(const id of Object.keys(FISH)) ITEMS[id]=FISH[id];
+for(const id of Object.keys(FORAGE)) ITEMS[id]=FORAGE[id];
+for(const id of Object.keys(GOODS)) ITEMS[id]=GOODS[id];
+for(const id of Object.keys(RECIPES)) ITEMS[id]={name:RECIPES[id].name,emoji:RECIPES[id].emoji,sell:RECIPES[id].sell,stamina:RECIPES[id].stamina,dish:true};
+function itemDef(id){ return ITEMS[id]||{name:id,emoji:'❓',sell:0}; }
+function fishCount(){ let n=0; for(const id of Object.keys(FISH)) n+=S.inv[id]||0; return n; }
+function firstFishId(){ for(const id of Object.keys(FISH)) if((S.inv[id]||0)>0) return id; return null; }
+const HOUSE_TIERS=[
+  {tier:1,name:'Cottage',cost:1000,desc:'Bigger look + flower boxes 🌸'},
+  {tier:2,name:'Farmhouse',cost:5000,desc:'Porch + chimney smoke · +10 max stamina ⚡'},
+  {tier:3,name:'Manor',cost:15000,desc:'Stone path + lanterns · +20 max stamina total ⚡'},
+];
+const DECOR={
+  flower_pot:{name:'Flower Pot',emoji:'🪴',price:150,x:104,y:438},
+  fence_flower_box:{name:'Fence Flower Box',emoji:'🌷',price:180,x:352,y:432},
+  bench:{name:'Garden Bench',emoji:'🪑',price:200,x:238,y:462},
+  garden_gnome:{name:'Garden Gnome',emoji:'🧙',price:250,x:338,y:458},
+  lantern:{name:'Garden Lantern',emoji:'🏮',price:300,x:92,y:462},
+  gold_lantern:{name:'Golden Lantern',emoji:'🏮',price:0,x:368,y:462,special:'Collection 50% reward'},
+};
+const FESTIVALS={
+  Spring:{id:'flower_dance',name:'Flower Dance',emoji:'🌸',day:14,desc:'Dance with a villager at the square (+30 friendship)!'},
+  Summer:{id:'sun_fair',name:'Sun Fair',emoji:'☀️',day:14,desc:'Ring Toss at the square — 3 throws, stop the marker in the gold zone!'},
+  Fall:{id:'harvest_fair',name:'Harvest Fair',emoji:'🍂',day:21,desc:'Enter your best crop — judged by its sell price!'},
+  Winter:{id:'winter_lights',name:'Winter Lights',emoji:'🏮',day:21,desc:'Light all 5 lanterns around the square!'},
+};
+function festivalDefFor(season,day){ const f=FESTIVALS[season]; return (f&&f.day===day)?Object.assign({season},f):null; }
+const COLLECTION_GROUPS=[
+  {name:'🌾 Crops',ids:Object.keys(CROPS)},
+  {name:'🐟 Fish',ids:Object.keys(FISH)},
+  {name:'🌳 Forage',ids:Object.keys(FORAGE)},
+  {name:'🥚 Farm Goods',ids:['egg','milk']},
+  {name:'🍽️ Cooked Dishes',ids:Object.keys(RECIPES)},
+];
+const COLLECTION_IDS=[].concat(...COLLECTION_GROUPS.map(g=>g.ids));
+const COLLECTION_MILESTONES=[{pct:25,gold:250},{pct:50,gold:750,decor:'gold_lantern'},{pct:75,gold:1500},{pct:100,gold:3000,title:'Vale Curator'}];
+const ACHIEVEMENTS=[
+  {id:'first_harvest',name:'First Harvest',emoji:'🌾',desc:'Harvest your first crop',reward:50,cond:()=>S.stats.cropsHarvested>=1},
+  {id:'green_thumb',name:'Green Thumb',emoji:'🌱',desc:'Harvest 50 crops',reward:200,cond:()=>S.stats.cropsHarvested>=50},
+  {id:'master_angler',name:'Master Angler',emoji:'🎣',desc:'Catch 25 fish',reward:300,cond:()=>S.stats.fishCaught>=25},
+  {id:'vale_chef',name:'Vale Chef',emoji:'🍳',desc:'Cook 10 dishes',reward:200,cond:()=>S.stats.dishesCooked>=10},
+  {id:'friend_vale',name:'Friend of the Vale',emoji:'💛',desc:'Reach 5 hearts with any villager',reward:150,cond:()=>VILLAGERS.some(v=>heartsOf(v.id)>=5)},
+  {id:'best_friends',name:'Best Friends',emoji:'💖',desc:'Reach 10 hearts with any villager',reward:300,cond:()=>VILLAGERS.some(v=>heartsOf(v.id)>=10)},
+  {id:'big_shipper',name:'Big Shipper',emoji:'📦',desc:'Ship 100 items',reward:250,cond:()=>S.stats.itemsShipped>=100},
+  {id:'gold_hoarder',name:'Gold Hoarder',emoji:'🪙',desc:'Earn 10,000g total',reward:500,cond:()=>S.stats.goldEarned>=10000},
+  {id:'collector',name:'Collector',emoji:'📖',desc:'Complete 50% of the Collection Log',reward:250,cond:()=>collectionPct()>=50},
+  {id:'full_house',name:'Full House',emoji:'🏠',desc:'Upgrade your house to Tier 3 Manor',reward:500,cond:()=>S.houseTier>=3},
+  {id:'animal_friend',name:'Animal Friend',emoji:'🐔',desc:'Pet animals 25 times',reward:200,cond:()=>S.stats.animalPets>=25},
+  {id:'year_one',name:'Year One',emoji:'📅',desc:'Finish Winter of Year 1',reward:400,cond:()=>S.year>=2},
+];
+const WEATHER_EMOJI={Sunny:'☀️',Cloudy:'☁️',Rain:'🌧️',Storm:'⛈️',Snow:'🌨️'};
+const WEATHER_WET={Rain:true,Storm:true,Snow:true};
+function rollWeather(season){
+  const table={
+    Spring:[['Sunny',.50],['Cloudy',.20],['Rain',.25],['Storm',.05]],
+    Summer:[['Sunny',.60],['Cloudy',.15],['Rain',.15],['Storm',.10]],
+    Fall:  [['Sunny',.45],['Cloudy',.25],['Rain',.25],['Storm',.05]],
+    Winter:[['Sunny',.40],['Cloudy',.30],['Snow',.30]],
+  }[season]||[['Sunny',1]];
+  let r=Math.random(),acc=0;
+  for(const [w,p] of table){ acc+=p; if(r<=acc) return w; }
+  return table[0][0];
+}
+/* ---------------- Villagers (DESIGN §6) ---------------- */
+const VILLAGERS=[
+  {id:'mabel', name:'Mabel', color:'#c65b8a', hair:'#7a4a2e', loves:['strawberry','strawberry_jam'], likes:['melon'], birthday:{season:'Spring',day:8},
+   home:[1265,415], wp:[[1265,415],[1300,500],[1420,520]],
+   lines:["Fresh seeds for a fresh season, dear!","My grandmother farmed this very soil.","A tidy farm is a happy farm.","Come by the shop — I saved you the good shelf!"]},
+  {id:'theo', name:'Theo', color:'#4a7ab5', hair:'#2c2c34', loves:['potato'], likes:['corn'], birthday:{season:'Summer',day:12},
+   home:[940,835], wp:[[940,835],[700,180],[1120,500]],
+   lines:["The pond is glass this morning. Perfect.","I dream of catching one truly enormous fish.","Quiet days grow the best thoughts.","The reeds whisper when the wind is right."]},
+  {id:'priya', name:'Priya', color:'#e8a04c', hair:'#3a2317', loves:['melon','wheat'], likes:['pumpkin_pie','cornbread'], birthday:{season:'Fall',day:6},
+   home:[1150,480], wp:[[1150,480],[1350,470],[1450,430]],
+   lines:["Warm bread makes everything better.","I bake with whatever the valley gives me.","Melon day is my favourite day.","Flour, patience, love — that's the recipe."]},
+  {id:'bram', name:'Old Bram', color:'#7a8a5a', hair:'#d9d9d9', loves:['parsnip','pumpkin_pie'], likes:['pumpkin'], birthday:{season:'Winter',day:15},
+   home:[500,470], wp:[[500,470],[560,430],[520,470]],
+   lines:["Parsnips. That's the whole secret. Parsnips.","I farmed sixty seasons on this land.","Water in the morning, rest at noon. Like crops, like people.","Hmph. Good soil you've got there. Keep it that way."]},
+  {id:'luna', name:'Luna', color:'#7a5ab5', hair:'#241f3a', loves:['wildflower','daffodil'], likes:['strawberry','holly','pumpkin'], birthday:{season:'Summer',day:24},
+   home:[850,140], wp:[[850,140],[400,150],[900,120]],
+   lines:["I painted the sky again last night. It changes every time.","Stars are just faraway garden lights.","Fall colours are my favourite palette.","Shh — listen. The valley hums."]},
+  {id:'marco', name:'Marco', color:'#b54a4a', hair:'#4a2c14', loves:['corn','grilled_fish'], likes:['tomato'], birthday:{season:'Fall',day:18},
+   home:[1100,500], wp:[[1100,500],[1420,600],[1300,430]],
+   lines:["Every fence I mend teaches me a song.","Music grows better with an audience of sunflowers.","I wander, but the valley always calls me back.","Hum along — the crops like it!"]},
+  {id:'suki', name:'Suki', color:'#4ab58a', hair:'#5a3418', loves:['egg','milk','wildflower'], likes:['carrot','berries','parsnip'], birthday:{season:'Spring',day:19},
+   home:[180,1080], wp:[[180,1080],[250,180],[650,830]],
+   lines:["The animals tell me everything. Mostly about snacks.","A carrot shared is a friend made.","Forest walks fix almost anything.","Pet a chicken today. Trust me."]},
+  {id:'wren', name:'Mayor Wren', color:'#5a6ab5', hair:'#8a6a3a', loves:['melon'], likes:['pumpkin','strawberry_jam'], birthday:{season:'Winter',day:3},
+   home:[1265,535], wp:[[1265,535],[1200,470],[1330,535]],
+   lines:["A village is just a garden of people.","Festivals don't plan themselves — luckily I love planning.","Your farm makes the whole valley proud.","Lists! Calendars! Joy! In that order."]},
+];
+const VILL_BY_ID={}; for(const v of VILLAGERS) VILL_BY_ID[v.id]=v;
+const QUEST_DEFS=[
+  {id:'bram_parsnip', villager:'bram', item:'parsnip', count:2, gold:60, points:100, ask:"Old Bram needs 2 Parsnips for his famous stew.", thanks:"Hmph. Perfect parsnips. The stew lives again!"},
+  {id:'mabel_strawberry', villager:'mabel', item:'strawberry', count:1, gold:150, points:100, ask:"Mabel wants 1 Strawberry for a shop-window jam display.", thanks:"Oh, what a beauty! The whole shop smells sweet now."},
+  {id:'marco_corn', villager:'marco', item:'corn', count:1, gold:120, points:100, ask:"Marco wants 1 Corn — festival snack inspiration!", thanks:"Golden! This'll headline the festival menu, friend."},
+];
 const SEASONS=['Spring','Summer','Fall','Winter'];
 const SEASON_EMOJI={Spring:'🌸',Summer:'☀️',Fall:'🍂',Winter:'❄️'};
 const PALETTES={ // seasonal palettes (Batch 1 starts Spring; full recolor in Batch 2)
@@ -167,26 +412,41 @@ const TOOLS=[
   {id:'can',  name:'Can',   emoji:'🚿', key:'3'},
   {id:'hand', name:'Hand',  emoji:'🖐️', key:'4'},
   {id:'bag',  name:'Bag',   emoji:'🎒', key:'5'},
+  {id:'rod',  name:'Rod',   emoji:'🎣', key:'6'},
 ];
 
 /* ---------------- State ---------------- */
 function freshState(){
   return {
-    v:1, started:true,
+    v:5, started:true,
     season:'Spring', day:1, year:1, minutes:360, // 6:00 AM
-    weather:'Sunny', // Batch 1 stub: always Sunny; system lands Batch 2
+    weather:'Sunny', forecast:'Sunny',
     gold:500, stamina:100, maxStamina:100,
     seedCrop:'parsnip',
-    seeds:{parsnip:15,potato:0,strawberry:0},
+    seeds:{parsnip:15,potato:0,strawberry:0,corn:0,melon:0,tomato:0,pumpkin:0,carrot:0,wheat:0},
     inv:{},            // produce counts by crop id
     shipping:{},       // produce staged in bin
     tiles:{},          // "col,row" -> {tilled,watered,crop,stage,days,regrow}
-    stats:{cropsHarvested:0,cropsPlanted:0,goldEarned:0,steps:0,sleeps:0},
-    settings:{music:true,sfx:true},
-    // Architected for later batches:
-    friendship:{}, quests:[], animals:[], collection:{}, achievements:{},
+    stats:{cropsHarvested:0,cropsPlanted:0,goldEarned:0,steps:0,sleeps:0,giftsGiven:0,fishCaught:0,dishesCooked:0,foragePicked:0,produceCollected:0,itemsShipped:0,questsDone:0,festivalsAttended:0,animalPets:0,harvestTrophies:0},
+    settings:{music:true,sfx:true,musicVol:1,sfxVol:1},
+    // Batch 5: tool levels (1 = starter, 2 = upgraded) — bought once at the shop
+    tools:{hoe:1,can:1,rod:1},
+    // Batch 2: friendship {villId:{points,talked, gifted}} keyed by day stamp; quests [{id,status}]
+    friendship:{}, quests:QUEST_DEFS.map(q=>({id:q.id,status:'available'})), animals:[], collection:{}, achievements:{},
+    // Batch 3: hay feed count, uncollected pen produce, today's forage nodes [{item,x,y}]
+    hay:0, produce:{egg:0,milk:0}, forage:[],
+    // Batch 4: house tier, owned/shown decor, collection milestones, title, per-festival-day state
+    houseTier:0, decor:{}, decorOn:{}, collectionMilestones:{}, title:'',
+    festival:{key:'',attended:false,danced:{},ringThrows:0,ringWins:0,ringDone:false,entered:false,entryItem:null,entryPrize:0,lanterns:[false,false,false,false,false],lanternDone:false},
   };
 }
+function dayStamp(){ return S.year+'-'+S.season+'-'+S.day; }
+function friendOf(id){
+  if(!S.friendship[id]) S.friendship[id]={points:0,talked:'',gifted:''};
+  return S.friendship[id];
+}
+function heartsOf(id){ return Math.min(10,Math.floor((S.friendship[id]?S.friendship[id].points:0)/100)); }
+function isBirthday(v){ return v.birthday.season===S.season&&v.birthday.day===S.day; }
 let S=freshState();
 let started=false, paused=false, panelOpen=null;
 
@@ -206,11 +466,44 @@ const trees=[];
   for(const [x,y] of spots) trees.push({x,y,w:44,h:56});
   for(const t of trees) solids.push({x:t.x+8,y:t.y+26,w:t.w-16,h:t.h-26,label:'tree'});
 })();
+/* Villager runtime positions (not saved; derived from schedule) */
+const villagerRT=VILLAGERS.map(v=>({def:v,x:v.wp[0][0],y:v.wp[0][1],walkT:Math.random()*6,lineIdx:0}));
+function villagerTarget(v){
+  if(currentFestival()){ const i=VILLAGERS.indexOf(v); return FEST_SPOTS[i%FEST_SPOTS.length]; }
+  const m=S.minutes;
+  const wp=m<720?v.wp[0]:(m<1020?v.wp[1]:v.wp[2]);
+  return wp;
+}
+function updateVillagers(dt){
+  for(const vr of villagerRT){
+    const [tx,ty]=villagerTarget(vr.def);
+    const dx=tx-vr.x, dy=ty-vr.y, d=Math.hypot(dx,dy);
+    if(d>4){ const sp=42*dt; vr.x+=dx/d*Math.min(sp,d); vr.y+=dy/d*Math.min(sp,d); vr.walkT+=dt; }
+  }
+}
 const interactables=[
   {x:200,y:420,w:80,h:26,id:'door', label:'🚪 Sleep'},
   {x:372,y:386,w:56,h:44,id:'bin',  label:'📦 Shipping Bin'},
   {x:1230,y:380,w:90,h:26,id:'shop',label:'🛒 Shop'},
 ];
+/* Batch 3 world additions: animal pen (east of the plot) + kitchen stove (by the house door) */
+const PEN={x:688,y:536,w:196,h:124};
+solids.push({x:PEN.x,y:PEN.y,w:PEN.w,h:PEN.h,label:'pen'});
+interactables.push({x:PEN.x,y:PEN.y,w:PEN.w,h:PEN.h,id:'pen',label:'🐔 Animal Pen'});
+interactables.push({x:292,y:420,w:44,h:26,id:'stove',label:'🍳 Kitchen'});
+interactables.push({x:112,y:420,w:64,h:26,id:'house',label:'🏠 House'});
+interactables.push({x:1180,y:660,w:170,h:26,id:'hall',label:'📖 Collection Log'});
+interactables.push({x:1246,y:612,w:90,h:30,id:'festival',label:'🎉 Festival'});
+const LANTERN_POS=[[1108,436],[1468,436],[1108,632],[1468,632],[1288,408]];
+const FEST_SPOTS=[[1150,470],[1240,450],[1330,470],[1420,450],[1120,590],[1210,678],[1360,678],[1470,590]];
+const POND_RECT={x:760,y:880,w:420,h:260};
+const FORAGE_SPOTS=[[96,150],[300,120],[520,150],[760,120],[1020,150],[1330,130],[1490,320],[70,350],[690,290],[56,880],[700,1020],[1250,1090],[420,180],[1560,860]];
+function spawnForage(){
+  const items=Object.keys(FORAGE).filter(id=>FORAGE[id].season===S.season);
+  if(!items.length) return [];
+  const spots=FORAGE_SPOTS.slice().sort(()=>Math.random()-0.5).slice(0,4);
+  return spots.map((s,i)=>({item:items[i%items.length],x:s[0],y:s[1]}));
+}
 function rectHit(a,b){return a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y}
 function collides(nx,ny){
   const r={x:nx,y:ny,w:player.w,h:player.h};
@@ -230,33 +523,41 @@ function resize(){
 window.addEventListener('resize',resize);
 
 /* ---------------- Audio: layered WebAudio ---------------- */
-let AC=null, musicOn=true, sfxOn=true, musicTimer=null, noiseBuf=null;
+let AC=null, musicOn=true, sfxOn=true, musicTimer=null, noiseBuf=null, musicBus=null, sfxBus=null;
+function applyVolumes(){
+  if(musicBus) musicBus.gain.value=(typeof S.settings.musicVol==='number')?S.settings.musicVol:1;
+  if(sfxBus) sfxBus.gain.value=(typeof S.settings.sfxVol==='number')?S.settings.sfxVol:1;
+}
 function audioInit(){
-  if(AC) { if(AC.state==='suspended') AC.resume(); return; }
+  if(AC) { if(AC.state==='suspended') AC.resume(); applyVolumes(); return; }
   try{
     AC=new (window.AudioContext||window.webkitAudioContext)();
+    // Batch 5: master gain buses so the pause-menu volume sliders really control loudness
+    musicBus=AC.createGain(); musicBus.connect(AC.destination);
+    sfxBus=AC.createGain(); sfxBus.connect(AC.destination);
+    applyVolumes();
     const len=AC.sampleRate*1; noiseBuf=AC.createBuffer(1,len,AC.sampleRate);
     const d=noiseBuf.getChannelData(0); for(let i=0;i<len;i++) d[i]=Math.random()*2-1;
     if(musicOn) startMusic();
   }catch(e){ AC=null; }
 }
-function tone(freq,t0,dur,type,vol,slideTo){
+function tone(freq,t0,dur,type,vol,slideTo,bus){
   if(!AC) return; type=type||'sine';
   const o=AC.createOscillator(), g=AC.createGain();
   o.type=type; o.frequency.setValueAtTime(freq,t0);
   if(slideTo) o.frequency.exponentialRampToValueAtTime(slideTo,t0+dur);
   g.gain.setValueAtTime(0,t0); g.gain.linearRampToValueAtTime(vol,t0+0.02);
   g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
-  o.connect(g); g.connect(AC.destination); o.start(t0); o.stop(t0+dur+0.05);
+  o.connect(g); g.connect(bus==='music'&&musicBus?musicBus:(sfxBus||AC.destination)); o.start(t0); o.stop(t0+dur+0.05);
 }
-function noise(t0,dur,vol,fFrom,fTo,type){
+function noise(t0,dur,vol,fFrom,fTo,type,bus){
   if(!AC) return; type=type||'bandpass';
   const src=AC.createBufferSource(); src.buffer=noiseBuf; src.loop=true;
   const f=AC.createBiquadFilter(); f.type=type; f.Q.value=1.1;
   f.frequency.setValueAtTime(fFrom,t0); f.frequency.exponentialRampToValueAtTime(Math.max(fTo,40),t0+dur);
   const g=AC.createGain(); g.gain.setValueAtTime(0,t0);
   g.gain.linearRampToValueAtTime(vol,t0+0.03); g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
-  src.connect(f); f.connect(g); g.connect(AC.destination); src.start(t0); src.stop(t0+dur+0.05);
+  src.connect(f); f.connect(g); g.connect(bus==='music'&&musicBus?musicBus:(sfxBus||AC.destination)); src.start(t0); src.stop(t0+dur+0.05);
 }
 function sfx(name){
   if(!AC||!sfxOn) return; const t=AC.currentTime;
@@ -268,6 +569,19 @@ function sfx(name){
   else if(name==='error'){ tone(160,t,0.16,'triangle',0.12,120); }
   else if(name==='sleep'){ [523,659,784,1047].forEach((f,i)=>tone(f,t+i*0.13,0.35,'sine',0.1)); }
   else if(name==='step'){ noise(t,0.05,0.03,500,300,'lowpass'); }
+  /* Batch 3 SFX — all layered synth, no plain beeps */
+  else if(name==='splash'){ noise(t,0.4,0.20,1800,300,'bandpass'); noise(t+0.05,0.25,0.10,900,240,'lowpass'); tone(300,t,0.18,'sine',0.06,140); }
+  else if(name==='reel'){ for(let i=0;i<5;i++) tone(700+i*60,t+i*0.045,0.05,'triangle',0.06); noise(t,0.22,0.05,3000,2400,'highpass'); }
+  else if(name==='catch'){ [659,784,988,1319].forEach((f,i)=>tone(f,t+i*0.07,0.16,'sine',0.11)); tone(523,t,0.3,'triangle',0.05); noise(t,0.15,0.05,2400,1200,'bandpass'); }
+  else if(name==='cook'){ for(let i=0;i<6;i++) noise(t+i*0.09,0.07,0.06,400+Math.random()*500,300,'lowpass'); tone(196,t,0.5,'triangle',0.045,175); tone(392,t+0.3,0.2,'sine',0.05,523); }
+  else if(name==='eat'){ tone(240,t,0.09,'sine',0.14,180); tone(300,t+0.11,0.09,'sine',0.12,220); tone(520,t+0.24,0.14,'sine',0.1,660); }
+  else if(name==='cluck'){ tone(620,t,0.07,'square',0.05,300); tone(540,t+0.1,0.09,'square',0.05,260); }
+  else if(name==='moo'){ tone(165,t,0.5,'sawtooth',0.055,120); tone(82,t,0.5,'triangle',0.07,62); }
+  else if(name==='happy'){ tone(784,t,0.12,'sine',0.09); tone(1047,t+0.1,0.2,'sine',0.09); }
+  else if(name==='festival'){ [523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,t+i*0.11,0.22,'triangle',0.09)); noise(t,0.5,0.03,5000,3000,'highpass'); }
+  else if(name==='dance'){ [392,523,659,784,659,523].forEach((f,i)=>tone(f,t+i*0.09,0.16,'sine',0.10)); }
+  else if(name==='fireworks'){ for(let i=0;i<4;i++){ noise(t+i*0.16,0.18,0.10,2400-i*300,500,'bandpass'); tone(880-i*90,t+i*0.16,0.2,'sine',0.05,440); } }
+  else if(name==='trophy'){ [659,784,988,1319,1568].forEach((f,i)=>tone(f,t+i*0.09,0.24,'triangle',0.09)); }
 }
 /* Gentle composed loop: C–Am–F–G pads + pentatonic melody + soft bass */
 const CHORDS=[[261.6,329.6,392.0],[220.0,261.6,329.6],[174.6,220.0,261.6],[196.0,246.9,293.7]];
@@ -276,14 +590,14 @@ const MELODY=[0,-1,2,-1, 1,-1,3,-1, 2,-1,1,-1, 4,-1,3,2, -1,-1,1,-1, 0,-1,-1,-1,
 let chordIdx=0, stepIdx=0;
 function musicStep(){
   if(!AC||!musicOn) return;
-  const t=AC.currentTime+0.05, bar=3.4, eighth=bar/8;
+  const t=AC.currentTime+0.05, bar=({Spring:3.4,Summer:3.0,Fall:3.7,Winter:4.2}[S.season]||3.4), eighth=bar/8;
   if(stepIdx===0){ // pad chord at bar start
-    for(const f of CHORDS[chordIdx]){ tone(f,t,bar*1.05,'triangle',0.028); tone(f*2,t,bar*1.05,'sine',0.010); }
-    tone(CHORDS[chordIdx][0]/2,t,bar*0.95,'sine',0.05); // soft bass root
+    for(const f of CHORDS[chordIdx]){ tone(f,t,bar*1.05,'triangle',0.028,undefined,'music'); tone(f*2,t,bar*1.05,'sine',0.010,undefined,'music'); }
+    tone(CHORDS[chordIdx][0]/2,t,bar*0.95,'sine',0.05,undefined,'music'); // soft bass root
   }
   const m=MELODY[chordIdx*8+stepIdx];
-  if(m>=0) tone(PENTA[m],t,eighth*1.7,'sine',0.055);
-  if(stepIdx%2===0) noise(t,0.03,0.006,6000,5000,'highpass'); // brushed hat whisper
+  if(m>=0) tone(PENTA[m],t,eighth*1.7,'sine',0.055,undefined,'music');
+  if(stepIdx%2===0) noise(t,0.03,0.006,6000,5000,'highpass','music'); // brushed hat whisper
   stepIdx++; if(stepIdx>=8){ stepIdx=0; chordIdx=(chordIdx+1)%4; }
   musicTimer=setTimeout(musicStep, eighth*1000);
 }
@@ -304,9 +618,9 @@ function fmtTime(mins){
 }
 function refreshHUD(){
   $('datePill').firstChild.textContent=SEASON_EMOJI[S.season]+' '+S.season+' · Day '+S.day+' ';
-  $('clockTxt').textContent=fmtTime(S.minutes)+' · ☀️ '+S.weather;
+  $('clockTxt').textContent=fmtTime(S.minutes)+' · '+(WEATHER_EMOJI[S.weather]||'☀️')+' '+S.weather+' · 🔮 '+(WEATHER_EMOJI[S.forecast]||'')+' '+S.forecast;
   $('goldTxt').textContent=S.gold;
-  $('stamTxt').textContent=Math.round(S.stamina);
+  $('stamTxt').textContent=Math.round(S.stamina); const sm=$('stamMax'); if(sm) sm.textContent=S.maxStamina;
   const bar=$('stamBar'); bar.style.width=Math.max(0,S.stamina/S.maxStamina*100)+'%';
   bar.className=S.stamina<=25?'low':''; bar.id='stamBar';
 }
@@ -319,7 +633,7 @@ function buildToolbar(){
   const tb=$('toolbar'); tb.innerHTML='';
   for(const t of TOOLS){
     const b=document.createElement('button'); b.className='tool'+(curTool===t.id?' sel':'');
-    b.innerHTML=t.emoji+'<span>'+t.name+'</span>';
+    b.innerHTML=t.emoji+'<span>'+t.name+((t.id==='hoe'||t.id==='can'||t.id==='rod')&&toolLevel(t.id)>=2?' Lv2':'')+'</span>';
     b.addEventListener('click',()=>{ audioInit(); selectTool(t.id); });
     tb.appendChild(b);
   }
@@ -341,6 +655,36 @@ function facingTile(){
   if(c>=0&&r>=0&&c<PLOT.cols&&r<PLOT.rows) return {c,r};
   return null;
 }
+/* ---------------- Batch 5: Tool upgrades 🔧 ----------------
+   One-time shop buys. Lv2 Hoe/Can act on 3 tiles in the facing line.
+   Stamina choice (documented): ONE Lv1-cost charge per use action (Hoe 2, Can 1),
+   no matter how many of the line tiles were valid — cozy, simple, no bookkeeping. */
+const TOOL_UPGRADES={
+  hoe:{name:'Hoe Lv2',emoji:'⛏️',cost:1500,desc:'Tills 3 tiles in a row in your facing line'},
+  can:{name:'Watering Can Lv2',emoji:'🚿',cost:1500,desc:'Waters 3 tiles in a row in your facing line'},
+  rod:{name:'Golden Rod',emoji:'🎣',cost:2000,desc:'Fishing catch zone is 60% bigger — much friendlier reeling!'},
+};
+const ROD_ZONE_MULT=1.6, ROD_ZONE_CAP=0.75;
+function toolLevel(id){ return (S.tools&&typeof S.tools[id]==='number')?S.tools[id]:1; }
+function rodZoneFor(fishDef){ return Math.min(ROD_ZONE_CAP, fishDef.zone*(toolLevel('rod')>=2?ROD_ZONE_MULT:1)); }
+function buyToolUpgrade(id){
+  const u=TOOL_UPGRADES[id]; if(!u) return false;
+  if(toolLevel(id)>=2){ toast('✔ You already own the '+u.name+'!'); return false; }
+  if(S.gold<u.cost){ toast('🪙 The '+u.name+' costs '+u.cost+'g — ship more goods first!'); sfx('error'); return false; }
+  S.gold-=u.cost;
+  if(!S.tools||typeof S.tools!=='object') S.tools={hoe:1,can:1,rod:1};
+  S.tools[id]=2;
+  sfx('coin'); toast(u.emoji+' '+u.name+' is yours! '+(id==='rod'?'The green catch zone just got a lot bigger.':'It now works on 3 tiles in a row.'),3400);
+  saveGame(); refreshHUD(); buildToolbar(); return true;
+}
+/* Tiles in the facing line starting at the faced tile (plot-bounds clipped) */
+function lineTiles(n){
+  const t=facingTile(); if(!t) return [];
+  const d={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]}[player.dir]||[0,1];
+  const out=[];
+  for(let i=0;i<n;i++){ const c=t.c+d[0]*i, r=t.r+d[1]*i; if(c>=0&&r>=0&&c<PLOT.cols&&r<PLOT.rows) out.push({c,r}); }
+  return out;
+}
 function spendStamina(n){
   if(S.stamina<n){ toast('😴 Too sleepy for that — time for bed soon!'); sfx('error'); return false; }
   S.stamina-=n; if(S.stamina<=25&&S.stamina+n>25) toast('🥱 Getting sleepy… stamina is low.');
@@ -349,32 +693,73 @@ function spendStamina(n){
 function doAction(){
   if(!started||panelOpen) return;
   audioInit();
+  if(ring){ throwRing(); return; }
+  // Fishing in progress: USE works the reel, nothing else
+  if(fishing){ reelPress(); return; }
+  // Winter Lights: USE near a lantern post lights it
+  { const f=currentFestival(); if(f&&f.id==='winter_lights'){ const fs=ensureFestivalState(); for(let i=0;i<5;i++){ if(!fs.lanterns[i]&&Math.hypot(LANTERN_POS[i][0]-(player.x+15),LANTERN_POS[i][1]-(player.y+18))<58){ lightLantern(i); return; } } } }
+  // Villagers first (talk)
+  for(const vr of villagerRT){
+    if(Math.hypot((vr.x+15)-(player.x+15),(vr.y+18)-(player.y+18))<56){ openDialogue(vr.def.id); return; }
+  }
+  // Forage nodes: walk up + USE to pick
+  for(let i=0;i<S.forage.length;i++){
+    const n=S.forage[i];
+    if(Math.hypot(n.x-(player.x+15),n.y-(player.y+18))<52){
+      S.forage.splice(i,1); S.inv[n.item]=(S.inv[n.item]||0)+1; S.stats.foragePicked++;
+      sfx('pop'); toast(itemDef(n.item).emoji+' Picked '+itemDef(n.item).name+'! (sells '+itemDef(n.item).sell+'g)'); refreshHUD(); saveGame(); return;
+    }
+  }
+  // Rod: cast at the pond (before generic interactables so the dock always fishes)
+  if(curTool==='rod'){ startFishing(); return; }
   // Interactables first
   const pc={x:player.x-6,y:player.y-6,w:player.w+12,h:player.h+12};
   for(const it of interactables){ if(rectHit(pc,it)){ interact(it.id); return; } }
   const t=facingTile(); if(!t) { toast('🌾 Your farm plot is the soil patch by the house!'); return; }
   const k=tileKey(t.c,t.r), tile=S.tiles[k]||(S.tiles[k]={tilled:false,watered:false,crop:null,stage:0,days:0});
   if(curTool==='hoe'){
-    if(tile.tilled){ toast('🟫 Already tilled!'); return; }
-    if(!spendStamina(2)) return;
-    tile.tilled=true; sfx('dig'); toast('⛏️ Tilled a soil tile');
+    if(toolLevel('hoe')>=2){ // Lv2: till up to 3 tiles in the facing line, one stamina charge
+      const targets=lineTiles(3).filter(p=>{ const tt=S.tiles[tileKey(p.c,p.r)]; return !tt||!tt.tilled; });
+      if(!targets.length){ toast('🟫 Already tilled!'); return; }
+      if(!spendStamina(2)) return;
+      for(const p of targets){ const tt=S.tiles[tileKey(p.c,p.r)]||(S.tiles[tileKey(p.c,p.r)]={tilled:false,watered:false,crop:null,stage:0,days:0}); tt.tilled=true; }
+      sfx('dig'); toast('⛏️ Tilled '+targets.length+' tile'+(targets.length>1?'s':'')+' in a row (Hoe Lv2)!');
+    } else {
+      if(tile.tilled){ toast('🟫 Already tilled!'); return; }
+      if(!spendStamina(2)) return;
+      tile.tilled=true; sfx('dig'); toast('⛏️ Tilled a soil tile');
+    }
   } else if(curTool==='seed'){
     if(!tile.tilled){ toast('🌱 Till the soil first with the Hoe!'); return; }
     if(tile.crop){ toast('🌿 Something is already growing here'); return; }
+    if(!cropInSeason(S.seedCrop,S.season)){
+      if(S.season==='Winter') toast('❄️ Too cold to plant outdoors in Winter — rest, plan, and visit friends! Spring will come 🌱');
+      else toast('🌱 '+CROPS[S.seedCrop].name+' grows in '+cropSeasons(CROPS[S.seedCrop]).join('/')+' — not in '+S.season+'!');
+      sfx('error'); return;
+    }
     if(S.seeds[S.seedCrop]<=0){ toast('😕 No '+CROPS[S.seedCrop].name+' seeds — visit the shop 🛒'); sfx('error'); return; }
     if(!spendStamina(1)) return;
     S.seeds[S.seedCrop]--; tile.crop=S.seedCrop; tile.stage=0; tile.days=0;
     S.stats.cropsPlanted++; sfx('plant'); toast(CROPS[S.seedCrop].emoji+' Planted '+CROPS[S.seedCrop].name+'!');
   } else if(curTool==='can'){
-    if(!tile.tilled){ toast('🚿 Water tilled soil (or a crop)'); return; }
-    if(tile.watered){ toast('💧 Already watered today'); return; }
-    if(!spendStamina(1)) return;
-    tile.watered=true; sfx('water'); toast('💧 Watered!');
+    if(toolLevel('can')>=2){ // Lv2: water up to 3 tilled/unwatered tiles in the facing line, one stamina charge; invalid tiles skipped
+      if(!tile.tilled){ toast('🚿 Water tilled soil (or a crop)'); return; }
+      const targets=lineTiles(3).filter(p=>{ const tt=S.tiles[tileKey(p.c,p.r)]; return tt&&tt.tilled&&!tt.watered; });
+      if(!targets.length){ toast('💧 Already watered today'); return; }
+      if(!spendStamina(1)) return;
+      for(const p of targets) S.tiles[tileKey(p.c,p.r)].watered=true;
+      sfx('water'); toast('💧 Watered '+targets.length+' tile'+(targets.length>1?'s':'')+' in a row (Can Lv2)!');
+    } else {
+      if(!tile.tilled){ toast('🚿 Water tilled soil (or a crop)'); return; }
+      if(tile.watered){ toast('💧 Already watered today'); return; }
+      if(!spendStamina(1)) return;
+      tile.watered=true; sfx('water'); toast('💧 Watered!');
+    }
   } else if(curTool==='hand'){
     if(tile.crop && tile.stage>=3){
       const crop=S.seedCrop, id=tile.crop, def=CROPS[id];
       let n=1; if(id==='potato'&&Math.random()<0.3)n=2;
-      S.inv[id]=(S.inv[id]||0)+n; S.stats.cropsHarvested++;
+      S.inv[id]=(S.inv[id]||0)+n; S.stats.cropsHarvested++; checkAchievements();
       sfx('pop'); toast(def.emoji+' Harvested '+def.name+' ×'+n+'!');
       if(def.regrow){ tile.stage=2; tile.days=0; } else { tile.crop=null; tile.stage=0; tile.days=0; }
     } else if(tile.crop){ toast('🌱 Still growing… stage '+(tile.stage+1)+' of 4. Water it and sleep!'); }
@@ -384,20 +769,540 @@ function doAction(){
 }
 function interact(id){
   if(id==='door'){ sleep(); }
+  else if(id==='house'){ openHouse(); }
+  else if(id==='hall'){ openCollection(); }
+  else if(id==='festival'){ openFestival(); }
+  else if(id==='stove'){ openCook(); }
+  else if(id==='pen'){ openAnimals(); }
   else if(id==='bin'){
     const keys=Object.keys(S.inv).filter(k=>S.inv[k]>0);
     if(!keys.length){ toast('📦 Shipping bin is ready — harvest crops, then ship them here!'); return; }
-    let total=0; for(const k of keys){ S.shipping[k]=(S.shipping[k]||0)+S.inv[k]; total+=S.inv[k]; S.inv[k]=0; }
+    let total=0; for(const k of keys){ S.shipping[k]=(S.shipping[k]||0)+S.inv[k]; total+=S.inv[k]; S.inv[k]=0; } S.stats.itemsShipped+=total;
     sfx('pop'); toast('📦 Shipped '+total+' item'+(total>1?'s':'')+' — they sell tonight! 🌙'); refreshHUD();
   }
   else if(id==='shop'){ openShop(); }
+}
+
+/* ---------------- Batch 3: Fishing 🎣 ---------------- */
+let fishing=null; // {phase:'wait'|'bite'|'bar', biteAt, biteEnd, barEnd, fish, marker, dir, zoneStart, zoneSize, speed}
+function pickFish(pool){
+  let tot=0; for(const id of pool) tot+=FISH[id].weight;
+  let r=Math.random()*tot;
+  for(const id of pool){ r-=FISH[id].weight; if(r<=0) return id; }
+  return pool[0];
+}
+function startFishing(){
+  if(fishing){ reelPress(); return true; }
+  const near=rectHit({x:player.x-58,y:player.y-58,w:player.w+116,h:player.h+116},POND_RECT);
+  if(!near){ toast('🎣 Head to the pond dock (south side of the valley) to fish!'); sfx('error'); return false; }
+  if(!spendStamina(2)) return false;
+  const pool=Object.keys(FISH).filter(id=>FISH[id].seasons.includes(S.season));
+  if(!pool.length){ toast('🎣 No fish are biting this season.'); return false; }
+  fishing={phase:'wait',biteAt:performance.now()+1500+Math.random()*2500,biteEnd:0,barEnd:0,fish:pickFish(pool),marker:0,dir:1,zoneStart:0,zoneSize:0.3,speed:1};
+  if(S.season==='Winter') toast('🕳️ You drop a line through the ice hole… wait for the !');
+  else toast('🎣 Cast! Watch the bobber — press USE when the ! bites…');
+  sfx('splash'); refreshHUD(); return true;
+}
+function reelPress(){
+  if(!fishing) return;
+  const now=performance.now();
+  if(fishing.phase==='wait'){ toast('…not yet — wait for the !'); return; }
+  if(fishing.phase==='bite'){
+    const f=FISH[fishing.fish];
+    fishing.phase='bar'; fishing.barEnd=now+5000; fishing.marker=0; fishing.dir=1;
+    fishing.zoneSize=rodZoneFor(f); fishing.zoneStart=Math.random()*(1-fishing.zoneSize); fishing.speed=f.speed;
+    sfx('reel'); return;
+  }
+  if(fishing.phase==='bar'){
+    const id=fishing.fish, m=fishing.marker, z0=fishing.zoneStart, z1=z0+fishing.zoneSize;
+    fishing=null;
+    if(m>=z0&&m<=z1){
+      S.inv[id]=(S.inv[id]||0)+1; S.stats.fishCaught++; checkAchievements();
+      sfx('catch'); toast('🎣 Caught a '+FISH[id].name+'! '+FISH[id].emoji+' (ships for '+FISH[id].sell+'g)',3200);
+    } else {
+      sfx('splash'); toast('🐟 So close! The '+FISH[id].name+' wriggled free… no worries, cast again!');
+    }
+    refreshHUD(); saveGame();
+  }
+}
+function updateFishing(now){
+  if(!fishing) return;
+  if(fishing.phase==='wait'&&now>=fishing.biteAt){
+    fishing.phase='bite'; fishing.biteEnd=now+1300; sfx('splash');
+  } else if(fishing.phase==='bite'&&now>fishing.biteEnd){
+    fishing=null; toast('🐟 It slipped off the hook… cast again when you\'re ready!');
+  } else if(fishing.phase==='bar'){
+    // marker motion driven in loop() with dt; timeout handled here
+    if(now>fishing.barEnd){ fishing=null; sfx('splash'); toast('🐟 The fish wriggled free…'); }
+  }
+}
+
+/* ---------------- Batch 3: Cooking 🍳 & eating ---------------- */
+function recipeCanCook(id){
+  const r=RECIPES[id]; if(!r) return false;
+  for(const k of Object.keys(r.needs)){
+    if(k==='anyfish'){ if(fishCount()<r.needs[k]) return false; }
+    else if((S.inv[k]||0)<r.needs[k]) return false;
+  }
+  return true;
+}
+function needsText(id){
+  const r=RECIPES[id];
+  return Object.keys(r.needs).map(k=>{
+    if(k==='anyfish') return '🐟 any fish ×'+r.needs[k]+' (have '+fishCount()+')';
+    return itemDef(k).emoji+' '+itemDef(k).name+' ×'+r.needs[k]+' (have '+(S.inv[k]||0)+')';
+  }).join(' · ');
+}
+function cook(id){
+  const r=RECIPES[id]; if(!r) return false;
+  if(!recipeCanCook(id)){ toast('😕 Missing ingredients for '+r.name+': '+needsText(id)); sfx('error'); return false; }
+  for(const k of Object.keys(r.needs)){
+    if(k==='anyfish'){ for(let n=0;n<r.needs[k];n++){ const f=firstFishId(); if(f) S.inv[f]--; } }
+    else S.inv[k]-=r.needs[k];
+  }
+  S.inv[id]=(S.inv[id]||0)+1; S.stats.dishesCooked++; checkAchievements();
+  sfx('cook'); toast('🍳 Cooked '+r.name+'! '+r.emoji+' (⚡ +'+r.stamina+' stamina when eaten)',3200);
+  saveGame(); refreshHUD(); return true;
+}
+function eatItem(id){
+  const d=itemDef(id);
+  if(!d.dish||!(S.inv[id]>0)) return false;
+  if(S.stamina>=S.maxStamina){ toast('😋 You\'re full of energy already!'); return false; }
+  S.inv[id]--; S.stamina=Math.min(S.maxStamina,S.stamina+(d.stamina||0));
+  sfx('eat'); toast('😋 Ate '+d.name+' — ⚡ stamina now '+Math.round(S.stamina)+'/'+S.maxStamina,2800);
+  saveGame(); refreshHUD(); return true;
+}
+function openCook(){
+  const rows=$('cookRows'); rows.innerHTML='';
+  for(const id of Object.keys(RECIPES)){
+    const r=RECIPES[id], can=recipeCanCook(id);
+    const row=document.createElement('div'); row.className='shoprow';
+    row.innerHTML='<div class="ic">'+r.emoji+'</div><div class="inf"><b>'+r.name+'</b><small>'+needsText(id)+'<br>⚡ +'+r.stamina+' stamina · ships for '+r.sell+'g · you have ×'+(S.inv[id]||0)+'</small></div>';
+    const b=document.createElement('button'); b.className='buybtn'; b.textContent='🍳 Cook';
+    if(!can){ b.style.opacity='.45'; }
+    b.addEventListener('click',()=>{ if(cook(id)) openCook(); });
+    row.appendChild(b); rows.appendChild(row);
+  }
+  openPanel('cookOv');
+}
+
+/* ---------------- Batch 3: Animals 🐔🐄 ---------------- */
+const ANIMAL_DEFS={
+  chicken:{name:'Chicken', emoji:'🐔', price:800, max:4, produce:'egg', names:['Sunny','Pepper','Willow','Clover','Poppy','Biscuit']},
+  cow:{name:'Cow', emoji:'🐄', price:1500, max:2, produce:'milk', names:['Daisy','Buttercup','Rosie']},
+};
+function buyAnimal(type){
+  const def=ANIMAL_DEFS[type]; if(!def) return false;
+  const owned=S.animals.filter(a=>a.type===type).length;
+  if(owned>=def.max){ toast(def.emoji+' Your pen is full of '+def.name.toLowerCase()+'s ('+def.max+' max) — they\'re cozy as they are!'); sfx('error'); return false; }
+  if(S.gold<def.price){ toast('🪙 A '+def.name+' costs '+def.price+'g — ship more goods first!'); sfx('error'); return false; }
+  S.gold-=def.price;
+  const usedNames=S.animals.filter(a=>a.type===type).map(a=>a.name);
+  const name=def.names.find(n=>!usedNames.includes(n))||(def.name+' '+(owned+1));
+  S.animals.push({type:type,name:name,friendship:0,fedDay:'',pettedDay:''});
+  sfx('coin'); toast(def.emoji+' Welcome home, '+name+' the '+def.name+'! Visit the pen (east of your plot) to pet & feed her.',3600);
+  saveGame(); refreshHUD(); return true;
+}
+function petAnimal(i){
+  const a=S.animals[i]; if(!a) return false;
+  if(a.pettedDay===dayStamp()){ toast('❤️ '+a.name+' already got today\'s pets — she\'s beaming!'); return false; }
+  a.pettedDay=dayStamp(); a.friendship+=20; S.stats.animalPets++; checkAchievements();
+  sfx(a.type==='chicken'?'cluck':'moo'); sfx('happy');
+  toast('❤️ You pet '+a.name+'! '+ANIMAL_DEFS[a.type].emoji+' (+20 animal friendship)',2600);
+  saveGame(); return true;
+}
+function feedOne(i,quiet){
+  const a=S.animals[i]; if(!a) return false;
+  if(a.fedDay===dayStamp()){ if(!quiet) toast('🌾 '+a.name+' is already fed today — full and happy!'); return false; }
+  if(S.hay<=0){ if(!quiet){ toast('😕 No hay! Buy some at the shop (10g a bale).'); sfx('error'); } return false; }
+  S.hay--; a.fedDay=dayStamp(); a.friendship+=10;
+  if(!quiet){ sfx('pop'); toast('🌾 Fed '+a.name+'! Fed animals leave produce at the pen by morning.'); }
+  saveGame(); refreshHUD(); return true;
+}
+function feedAnimal(i){ return feedOne(i,false); }
+function collectProduce(){
+  const e=S.produce.egg||0, m=S.produce.milk||0, total=e+m;
+  if(total<=0){ toast('🥚 Nothing to collect yet — feed your animals and check back tomorrow morning!'); return 0; }
+  if(e>0) S.inv.egg=(S.inv.egg||0)+e;
+  if(m>0) S.inv.milk=(S.inv.milk||0)+m;
+  S.produce={egg:0,milk:0}; S.stats.produceCollected+=total;
+  sfx('pop'); toast('🧺 Collected '+(e?'🥚 '+e+' egg'+(e>1?'s':'')+' ':'')+(m?'🥛 '+m+' milk':'')+' from the pen!',3200);
+  saveGame(); refreshHUD(); return total;
+}
+function openAnimals(){
+  const sum=$('animalSummary');
+  sum.innerHTML='🌾 Hay on hand: <b>'+S.hay+'</b> bale'+(S.hay===1?'':'s')+' · Pet ❤️ and feed 🌾 each friend once a day — fed animals leave eggs/milk at the pen overnight!';
+  const rows=$('animalRows'); rows.innerHTML='';
+  if(!S.animals.length) rows.innerHTML='<p>No animals yet — the shop sells 🐔 chickens (800g) and a 🐄 cow (1500g). The pen feels a little quiet…</p>';
+  S.animals.forEach((a,i)=>{
+    const def=ANIMAL_DEFS[a.type], stamp=dayStamp();
+    const row=document.createElement('div'); row.className='shoprow';
+    row.innerHTML='<div class="ic">'+def.emoji+'</div><div class="inf"><b>'+a.name+'</b> the '+def.name+'<small>❤️ friendship '+a.friendship+' · '+(a.pettedDay===stamp?'petted today ✔':'not petted yet')+' · '+(a.fedDay===stamp?'fed today ✔':'hungry for hay')+'</small></div>';
+    const pb=document.createElement('button'); pb.className='buybtn'; pb.textContent='❤️ Pet';
+    pb.addEventListener('click',()=>{ if(petAnimal(i)) openAnimals(); });
+    const fb=document.createElement('button'); fb.className='buybtn'; fb.style.background='#8a6a2e'; fb.textContent='🌾 Feed';
+    fb.addEventListener('click',()=>{ if(feedAnimal(i)) openAnimals(); });
+    row.appendChild(pb); row.appendChild(fb); rows.appendChild(row);
+  });
+  const pr=$('produceRow'); pr.innerHTML='';
+  const e=S.produce.egg||0, m=S.produce.milk||0;
+  if(e+m>0){
+    const b=document.createElement('button'); b.className='bigbtn'; b.textContent='🧺 Collect produce: '+(e?'🥚×'+e+' ':'')+(m?'🥛×'+m:'');
+    b.addEventListener('click',()=>{ collectProduce(); openAnimals(); });
+    pr.appendChild(b);
+  } else {
+    pr.innerHTML='<p style="margin-top:8px">🥚 No produce waiting right now.</p>';
+  }
+  openPanel('animalOv');
+}
+/* Animal runtime wander (positions not saved) */
+const animalRT=[];
+function syncAnimals(dt){
+  while(animalRT.length<S.animals.length){
+    animalRT.push({x:PEN.x+30+Math.random()*(PEN.w-60),y:PEN.y+34+Math.random()*(PEN.h-56),tx:0,ty:0,t:0,walkT:Math.random()*6});
+    const r=animalRT[animalRT.length-1]; r.tx=r.x; r.ty=r.y;
+  }
+  if(animalRT.length>S.animals.length) animalRT.length=S.animals.length;
+  for(const r of animalRT){
+    r.t-=dt;
+    if(r.t<=0){ r.tx=PEN.x+24+Math.random()*(PEN.w-48); r.ty=PEN.y+30+Math.random()*(PEN.h-52); r.t=2+Math.random()*3.5; }
+    const dx=r.tx-r.x, dy=r.ty-r.y, d=Math.hypot(dx,dy);
+    if(d>3){ const sp=26*dt; r.x+=dx/d*Math.min(sp,d); r.y+=dy/d*Math.min(sp,d); r.walkT+=dt; }
+  }
+}
+
+/* ---------------- Batch 4: House, Decor, Collection, Festivals, Achievements ---------------- */
+function currentFestival(){ return festivalDefFor(S.season,S.day); }
+function freshFestivalState(key){ return {key:key||'',attended:false,danced:{},ringThrows:0,ringWins:0,ringDone:false,entered:false,entryItem:null,entryPrize:0,lanterns:[false,false,false,false,false],lanternDone:false}; }
+function ensureFestivalState(){
+  const f=currentFestival(); const key=f?(dayStamp()+'-'+f.id):'';
+  if(!S.festival||typeof S.festival!=='object') S.festival=freshFestivalState(key);
+  if(S.festival.key!==key){
+    S.festival=freshFestivalState(key);
+    if(f&&started){ for(let i=0;i<villagerRT.length;i++){ villagerRT[i].x=FEST_SPOTS[i%FEST_SPOTS.length][0]; villagerRT[i].y=FEST_SPOTS[i%FEST_SPOTS.length][1]; } }
+  }
+  if(!Array.isArray(S.festival.lanterns)||S.festival.lanterns.length!==5) S.festival.lanterns=[false,false,false,false,false];
+  if(!S.festival.danced||typeof S.festival.danced!=='object') S.festival.danced={};
+  return S.festival;
+}
+function markFestivalAttended(){ const fs=ensureFestivalState(); if(currentFestival()&&!fs.attended){ fs.attended=true; S.stats.festivalsAttended++; } }
+function houseMaxStamina(){ return 100+(S.houseTier>=2?10:0)+(S.houseTier>=3?10:0); }
+function buyHouseTier(){
+  const next=HOUSE_TIERS.find(t=>t.tier===S.houseTier+1);
+  if(!next){ toast('🏠 Your Manor is complete — the grandest house in the valley!'); return false; }
+  if(S.gold<next.cost){ toast('🪙 Tier '+next.tier+' '+next.name+' costs '+next.cost+'g — you have '+S.gold+'g. Ship more goods first!'); sfx('error'); return false; }
+  S.gold-=next.cost; S.houseTier=next.tier;
+  const oldMax=S.maxStamina; S.maxStamina=houseMaxStamina(); if(S.maxStamina>oldMax) S.stamina=Math.min(S.maxStamina,S.stamina+(S.maxStamina-oldMax));
+  sfx('trophy'); toast('🏠 House upgraded to Tier '+next.tier+': '+next.name+'! '+next.desc,3800);
+  saveGame(); refreshHUD(); checkAchievements(); return true;
+}
+function buyDecor(id){
+  const d=DECOR[id]; if(!d||d.price<=0) return false;
+  if(S.decor[id]){ toast(d.emoji+' You already own the '+d.name+' — toggle it in the House panel!'); return false; }
+  if(S.gold<d.price){ toast('🪙 The '+d.name+' costs '+d.price+'g — not enough gold yet!'); sfx('error'); return false; }
+  S.gold-=d.price; S.decor[id]=true; S.decorOn[id]=true;
+  sfx('coin'); toast(d.emoji+' Bought the '+d.name+'! It appears at its spot by your house — toggle it in the 🏠 House panel.',3400);
+  saveGame(); refreshHUD(); return true;
+}
+function giveDecor(id){ const d=DECOR[id]; if(!d) return false; S.decor[id]=true; if(!(id in S.decorOn)) S.decorOn[id]=true; saveGame(); return true; }
+function placeDecor(id,on){
+  if(!DECOR[id]||!S.decor[id]){ toast('🎀 You don\'t own that decoration yet — the shop sells decor!'); return false; }
+  S.decorOn[id]=(typeof on==='boolean')?on:!S.decorOn[id];
+  sfx('pop'); saveGame(); return S.decorOn[id];
+}
+function openHouse(){
+  const next=HOUSE_TIERS.find(t=>t.tier===S.houseTier+1);
+  const tierName=S.houseTier===0?'Starter Hut':HOUSE_TIERS[S.houseTier-1].name;
+  $('houseSummary').innerHTML='🏠 <b>Tier '+S.houseTier+' — '+tierName+'</b> · ⚡ max stamina <b>'+S.maxStamina+'</b> · 🪙 <b>'+S.gold+'</b>g'+(S.title?' · 👑 Title: <b>'+S.title+'</b>':'');
+  const rows=$('houseRows'); rows.innerHTML='';
+  if(next){
+    const row=document.createElement('div'); row.className='shoprow';
+    row.innerHTML='<div class="ic">🔨</div><div class="inf"><b>Upgrade to Tier '+next.tier+': '+next.name+'</b><small>'+next.desc+'</small></div>';
+    const b=document.createElement('button'); b.className='buybtn'; b.textContent='Build '+next.cost+'g';
+    if(S.gold<next.cost) b.style.opacity='.45';
+    b.addEventListener('click',()=>{ if(buyHouseTier()) openHouse(); else openHouse(); });
+    row.appendChild(b); rows.appendChild(row);
+  } else rows.innerHTML='<p>👑 Tier 3 Manor — stone path, lanterns, and room for every dream. Full House!</p>';
+  const dr=$('houseDecor'); dr.innerHTML='';
+  const owned=Object.keys(DECOR).filter(id=>S.decor[id]);
+  if(!owned.length) dr.innerHTML='<p>No decor yet — visit the 🛒 shop Decor section, or earn the Golden Lantern from the Collection Log!</p>';
+  for(const id of owned){
+    const d=DECOR[id], on=!!S.decorOn[id];
+    const row=document.createElement('div'); row.className='shoprow';
+    row.innerHTML='<div class="ic">'+d.emoji+'</div><div class="inf"><b>'+d.name+'</b><small>'+(on?'Showing at its spot by the house ✔':'Hidden — tap Show to place it')+'</small></div>';
+    const b=document.createElement('button'); b.className='buybtn'; b.textContent=on?'Hide':'Show';
+    b.addEventListener('click',()=>{ placeDecor(id); openHouse(); });
+    row.appendChild(b); dr.appendChild(row);
+  }
+  openPanel('houseOv');
+}
+/* Collection */
+function collectionCount(){ return COLLECTION_IDS.filter(id=>S.collection[id]).length; }
+function collectionPct(){ return Math.floor(collectionCount()/COLLECTION_IDS.length*100); }
+function donateItem(id){
+  if(!COLLECTION_IDS.includes(id)){ toast('📖 That isn\'t in the Collection Log.'); return false; }
+  if(S.collection[id]){ toast('📖 Already donated: '+itemDef(id).name+' ✔'); return false; }
+  if(!((S.inv[id]||0)>0)){ toast('😕 You don\'t have a '+itemDef(id).name+' to donate yet.'); sfx('error'); return false; }
+  S.inv[id]--; S.collection[id]=true; S.gold+=25; S.stats.goldEarned+=25;
+  sfx('happy'); toast('📖 Donated '+itemDef(id).emoji+' '+itemDef(id).name+' to the Museum Shelf! +25g · '+collectionCount()+'/'+COLLECTION_IDS.length+' ('+collectionPct()+'%)',3400);
+  // milestones, paid once
+  for(const m of COLLECTION_MILESTONES){
+    if(collectionPct()>=m.pct&&!S.collectionMilestones[m.pct]){
+      S.collectionMilestones[m.pct]=true; S.gold+=m.gold; S.stats.goldEarned+=m.gold;
+      let extra='';
+      if(m.decor){ giveDecor(m.decor); extra=' + 🏮 Golden Lantern decor earned!'; }
+      if(m.title){ S.title=m.title; extra=' + 👑 Title earned: Vale Curator!'; }
+      setTimeout(()=>{ sfx('trophy'); toast('🏆 Collection milestone '+m.pct+'%! +'+m.gold+'g'+extra,4000); },350);
+    }
+  }
+  saveGame(); refreshHUD(); checkAchievements(); return true;
+}
+function openCollection(){
+  const n=collectionCount(), pct=collectionPct();
+  $('collSummary').innerHTML='Shelf: <b>'+n+' / '+COLLECTION_IDS.length+'</b> items ('+pct+'%) · Donating a new item pays <b>25g</b> — only the 1 copy is used up.'+(S.title?' · 👑 <b>'+S.title+'</b>':'')+'<br>Milestones: '+COLLECTION_MILESTONES.map(m=>(S.collectionMilestones[m.pct]?'✔ ':'')+m.pct+'% = '+m.gold+'g').join(' · ');
+  const rows=$('collRows'); rows.innerHTML='';
+  for(const g of COLLECTION_GROUPS){
+    const h=document.createElement('h3'); h.textContent=g.name; rows.appendChild(h);
+    for(const id of g.ids){
+      const d=itemDef(id), done=!!S.collection[id], have=S.inv[id]||0;
+      const row=document.createElement('div'); row.className='shoprow';
+      row.innerHTML='<div class="ic">'+(done?d.emoji:'❔')+'</div><div class="inf"><b>'+(done?d.name:d.name)+'</b><small>'+(done?'Donated ✔ Thank you, curator!':'You have ×'+have+' — donate 1 to fill this spot')+'</small></div>';
+      if(!done){ const b=document.createElement('button'); b.className='buybtn'; b.textContent='Donate 25g'; if(!have)b.style.opacity='.45'; b.addEventListener('click',()=>{ if(donateItem(id)) openCollection(); }); row.appendChild(b); }
+      rows.appendChild(row);
+    }
+  }
+  openPanel('collOv');
+}
+/* Festivals */
+let ring=null, spinUntil=0, fireworksUntil=0;
+function danceWith(vid){
+  const f=currentFestival(); if(!f||f.id!=='flower_dance'){ toast('🌸 The Flower Dance only happens on Spring Day 14!'); return false; }
+  const fs=ensureFestivalState(); const v=VILL_BY_ID[vid]; if(!v) return false;
+  if(fs.danced[vid]){ toast('💃 You already danced with '+v.name+' at this festival!'); return false; }
+  fs.danced[vid]=true; addFriendship(vid,30); markFestivalAttended();
+  spinUntil=performance.now()+1200; sfx('dance');
+  toast('💃 You dance with '+v.name+' among the blossoms! +30 friendship 💛',3200);
+  saveGame(); checkAchievements(); return true;
+}
+function startRingToss(){
+  const f=currentFestival(); if(!f||f.id!=='sun_fair'){ toast('☀️ Ring Toss only runs at the Summer Sun Fair (Summer Day 14)!'); return false; }
+  const fs=ensureFestivalState(); if(fs.ringDone){ toast('🎯 Ring Toss done for today — prizes already claimed!'); return false; }
+  if(ring) return true;
+  ring={marker:0,dir:1,zoneStart:0.38+Math.random()*0.24,zoneSize:0.24,speed:1.25};
+  sfx('splash'); toast('🎯 Ring Toss throw '+(fs.ringThrows+1)+' of 3 — press USE to toss when the marker is in the gold zone!');
+  return true;
+}
+function throwRing(){
+  if(!ring) return false;
+  const fs=ensureFestivalState(); const inZone=ring.marker>=ring.zoneStart&&ring.marker<=ring.zoneStart+ring.zoneSize;
+  fs.ringThrows++; if(inZone){ fs.ringWins++; sfx('catch'); toast('🎯 Ringer! ('+fs.ringWins+' of '+fs.ringThrows+')'); } else { sfx('splash'); toast('🎯 Missed the bottle — throw '+(fs.ringThrows)+' of 3 done.'); }
+  ring=null; markFestivalAttended();
+  if(fs.ringThrows>=3){
+    fs.ringDone=true;
+    const prize=fs.ringWins>=3?300:(fs.ringWins===2?150:(fs.ringWins===1?50:20));
+    S.gold+=prize; S.stats.goldEarned+=prize; sfx('trophy');
+    setTimeout(()=>toast('🎯 Ring Toss over: '+fs.ringWins+'/3 ringers — prize 🪙 '+prize+'g!',3600),300);
+  } else startRingToss();
+  saveGame(); refreshHUD(); return inZone;
+}
+function enterHarvest(id){
+  const f=currentFestival(); if(!f||f.id!=='harvest_fair'){ toast('🍂 The Harvest Fair only runs on Fall Day 21!'); return false; }
+  const fs=ensureFestivalState(); if(fs.entered){ toast('🏆 You already entered this year\'s Harvest Fair!'); return false; }
+  if(!CROPS[id]||!((S.inv[id]||0)>0)){ toast('😕 Pick a crop from your backpack to enter.'); sfx('error'); return false; }
+  const sell=CROPS[id].sell; S.inv[id]--; fs.entered=true; fs.entryItem=id;
+  let prize, placing;
+  if(sell>=250){ prize=500; placing='🥇 First place!'; S.stats.harvestTrophies++; }
+  else if(sell>=120){ prize=300; placing='🥈 Second place!'; }
+  else if(sell>=80){ prize=150; placing='🥉 Third place!'; }
+  else { prize=75; placing='🎖️ A proud showing!'; }
+  fs.entryPrize=prize; S.gold+=prize; S.stats.goldEarned+=prize; markFestivalAttended();
+  sfx('trophy'); toast('🏆 Harvest Fair: your '+CROPS[id].name+' (sells '+sell+'g) takes '+placing+' Prize 🪙 '+prize+'g'+(sell>=250?' + a trophy for your stats!':''),4200);
+  saveGame(); refreshHUD(); return true;
+}
+const LANTERN_REWARD=400;
+function lightLantern(i){
+  const f=currentFestival(); if(!f||f.id!=='winter_lights'){ toast('🏮 Lantern lighting only happens on Winter Day 21!'); return false; }
+  const fs=ensureFestivalState();
+  if(typeof i!=='number'||i<0||i>4) return false;
+  if(fs.lanterns[i]){ toast('🏮 That lantern is already glowing!'); return false; }
+  fs.lanterns[i]=true; markFestivalAttended(); sfx('happy');
+  const lit=fs.lanterns.filter(Boolean).length;
+  toast('🏮 Lantern lit! '+lit+' of 5 glowing…',2400);
+  if(lit>=5&&!fs.lanternDone){
+    fs.lanternDone=true; S.gold+=LANTERN_REWARD; S.stats.goldEarned+=LANTERN_REWARD;
+    fireworksUntil=performance.now()+3500; sfx('fireworks'); sfx('festival');
+    setTimeout(()=>toast('🎆 All 5 lanterns glow! Winter Lights reward 🪙 '+LANTERN_REWARD+'g — fireworks over the square!',4200),300);
+  }
+  saveGame(); refreshHUD(); return true;
+}
+function openFestival(){
+  const f=currentFestival();
+  if(!f){ toast('🎉 No festival today — festivals: 🌸 Spring 14 · ☀️ Summer 14 · 🍂 Fall 21 · ❄️ Winter 21'); return false; }
+  ensureFestivalState();
+  $('festTitle').textContent=f.emoji+' '+f.name+' — '+f.season+' Day '+f.day;
+  $('festSummary').textContent=f.desc+' Everyone is at the square today — go say hello!';
+  const rows=$('festRows'); rows.innerHTML=''; const fs=S.festival;
+  if(f.id==='flower_dance'){
+    for(const v of VILLAGERS){
+      const row=document.createElement('div'); row.className='shoprow';
+      row.innerHTML='<div class="ic">💃</div><div class="inf"><b>'+v.name+'</b><small>'+(fs.danced[v.id]?'Danced ✔ +30 friendship':'Ask for a dance — +30 friendship')+'</small></div>';
+      if(!fs.danced[v.id]){ const b=document.createElement('button'); b.className='buybtn'; b.textContent='💃 Dance'; b.addEventListener('click',()=>{ if(danceWith(v.id)) openFestival(); }); row.appendChild(b); }
+      rows.appendChild(row);
+    }
+  } else if(f.id==='sun_fair'){
+    const p=document.createElement('p'); p.innerHTML='🎯 Throws: <b>'+fs.ringThrows+'/3</b> · Ringers: <b>'+fs.ringWins+'</b>'+(fs.ringDone?' · Prize claimed ✔':''); rows.appendChild(p);
+    if(!fs.ringDone){ const b=document.createElement('button'); b.className='bigbtn'; b.textContent='🎯 Play Ring Toss (USE tosses!)'; b.addEventListener('click',()=>{ closePanels(); startRingToss(); }); rows.appendChild(b); }
+  } else if(f.id==='harvest_fair'){
+    if(fs.entered){ rows.innerHTML='<p>🏆 Entered: '+itemDef(fs.entryItem).name+' — prize '+fs.entryPrize+'g ✔</p>'; }
+    else{
+      const crops=Object.keys(CROPS).filter(id=>(S.inv[id]||0)>0);
+      if(!crops.length) rows.innerHTML='<p>No crops in your backpack — grow or harvest something proud first! 🌾</p>';
+      for(const id of crops){
+        const row=document.createElement('div'); row.className='shoprow';
+        row.innerHTML='<div class="ic">'+CROPS[id].emoji+'</div><div class="inf"><b>'+CROPS[id].name+'</b><small>Sells for '+CROPS[id].sell+'g · you have ×'+S.inv[id]+' · entering uses 1</small></div>';
+        const b=document.createElement('button'); b.className='buybtn'; b.textContent='🏆 Enter'; b.addEventListener('click',()=>{ if(enterHarvest(id)) openFestival(); }); row.appendChild(b); rows.appendChild(row);
+      }
+    }
+  } else if(f.id==='winter_lights'){
+    const lit=fs.lanterns.filter(Boolean).length;
+    rows.innerHTML='<p>🏮 Lanterns lit: <b>'+lit+' / 5</b> — walk up to a lantern post around the square and press USE, or tap Light here.'+(fs.lanternDone?' Reward claimed ✔ 🎆':'')+'</p>';
+    fs.lanterns.forEach((on,i)=>{ if(!on){ const b=document.createElement('button'); b.className='bigbtn alt'; b.textContent='🏮 Light lantern '+(i+1); b.addEventListener('click',()=>{ if(lightLantern(i)) openFestival(); }); rows.appendChild(b); } });
+  }
+  openPanel('festOv'); return true;
+}
+/* Achievements + stats */
+function checkAchievements(){
+  if(!started) return [];
+  const newly=[];
+  for(const a of ACHIEVEMENTS){
+    if(S.achievements[a.id]) continue;
+    let ok=false; try{ ok=a.cond(); }catch(e){ ok=false; }
+    if(ok){ S.achievements[a.id]=true; S.gold+=a.reward; newly.push(a.id); sfx('trophy'); toast('🏆 Achievement: '+a.emoji+' '+a.name+'! +'+a.reward+'g — '+a.desc,3800); }
+  }
+  if(newly.length){ saveGame(); refreshHUD(); }
+  return newly;
+}
+function totalDaysPlayed(){ return (S.year-1)*112+SEASONS.indexOf(S.season)*28+S.day; }
+function statsSnapshot(){
+  return Object.assign({},S.stats,{daysPlayed:totalDaysPlayed(),collectionPct:collectionPct(),collectionCount:collectionCount(),festivalsAttended:S.stats.festivalsAttended||0,title:S.title||'',houseTier:S.houseTier});
+}
+function renderStats(){
+  const el=$('statsList'); if(!el) return;
+  const rows=[['📅 Days played',totalDaysPlayed()+' (Year '+S.year+', '+S.season+' '+S.day+')'],['🌾 Crops harvested',S.stats.cropsHarvested],['🐟 Fish caught',S.stats.fishCaught],['🍳 Dishes cooked',S.stats.dishesCooked],['🌳 Forage picked',S.stats.foragePicked],['🪙 Gold earned (total)',S.stats.goldEarned+'g'],['📦 Items shipped',S.stats.itemsShipped],['🎁 Gifts given',S.stats.giftsGiven],['📋 Quests done',S.stats.questsDone],['🎉 Festivals attended',S.stats.festivalsAttended],['📖 Collection',collectionCount()+'/'+COLLECTION_IDS.length+' ('+collectionPct()+'%)'],['🏆 Harvest Fair trophies',S.stats.harvestTrophies]];
+  el.innerHTML=rows.map(r=>'<div class="shoprow"><div class="inf"><b>'+r[0]+'</b></div><div><b>'+r[1]+'</b></div></div>').join('');
+  const al=$('achList'); if(al) al.innerHTML=ACHIEVEMENTS.map(a=>{ const un=!!S.achievements[a.id]; return '<div class="shoprow"><div class="ic">'+(un?a.emoji:'🔒')+'</div><div class="inf"><b>'+a.name+'</b><small>'+a.desc+' · reward '+a.reward+'g</small></div><div><b>'+(un?'✔':'')+'</b></div></div>'; }).join('');
+}
+
+/* ---------------- Villagers: talk, gifts, quests ---------------- */
+let dlgVillager=null;
+function addFriendship(id,pts){ const f=friendOf(id); f.points=Math.min(1000,f.points+pts); return pts; }
+function talkLine(v){
+  const fest=currentFestival();
+  if(fest) return fest.emoji+' '+fest.name+' day! '+fest.desc+' Isn\'t the square lovely?';
+  if(isBirthday(v)) return "🎂 It's my birthday today! Best gift ever: just you, visiting. (Gifts today are worth 5× friendship!)";
+  if(S.weather==='Rain'||S.weather==='Storm') return "Rainy days make the valley smell like new beginnings, don't they?";
+  if(S.weather==='Snow') return "Snow day! Everything's quiet and sparkly.";
+  if(S.season==='Summer') return "Summer in the valley — everything grows twice as fast, including appetites!";
+  if(S.season==='Fall') return "Fall colours get me every year. Harvest well, friend.";
+  if(S.season==='Winter') return "Winter is for warm drinks and planning spring.";
+  const vr=villagerRT.find(r=>r.def.id===v.id); vr.lineIdx=(vr.lineIdx+1)%v.lines.length;
+  return v.lines[vr.lineIdx];
+}
+function openDialogue(vid,skipTalkBonus){
+  const v=VILL_BY_ID[vid]; if(!v) return; dlgVillager=vid;
+  const f=friendOf(vid), stamp=dayStamp();
+  let talkedNote='';
+  if(!skipTalkBonus&&f.talked!==stamp){ f.talked=stamp; addFriendship(vid,10); talkedNote=' (+10 friendship for chatting)'; saveGame(); }
+  $('dlgName').textContent=v.name+(isBirthday(v)?' 🎂 Birthday today!':'');
+  $('dlgHearts').textContent='💛'.repeat(heartsOf(vid))+'🤍'.repeat(10-heartsOf(vid))+' '+f.points+' pts';
+  $('dlgLine').textContent='“'+talkLine(v)+'”'+talkedNote;
+  $('dlgGiftNote').textContent=f.gifted===stamp?'(already gifted today — come back tomorrow!)':'(1 per day · loved gift = big hearts!)';
+  // Gifts
+  const g=$('dlgGifts'); g.innerHTML='';
+  const items=Object.keys(S.inv).filter(k=>S.inv[k]>0);
+  if(!items.length) g.innerHTML='<span class="invchip">No produce to give yet — grow something tasty! 🌱</span>';
+  for(const item of items){
+    const b=document.createElement('button'); b.className='buybtn'; b.style.background='#8a5aa8';
+    b.textContent=itemDef(item).emoji+' '+itemDef(item).name+' ×'+S.inv[item];
+    b.addEventListener('click',()=>{ giveGift(vid,item); });
+    g.appendChild(b);
+  }
+  // Quest area
+  const qd=$('dlgQuest'); qd.innerHTML='';
+  for(const q of S.quests){
+    const def=QUEST_DEFS.find(x=>x.id===q.id); if(!def||def.villager!==vid) continue;
+    if(q.status==='available'){
+      const p=document.createElement('p'); p.innerHTML='📋 <b>Request:</b> '+def.ask+'<br><small>Reward: 🪙 '+def.gold+'g + 💛 '+def.points+' pts</small>';
+      const b=document.createElement('button'); b.className='bigbtn'; b.textContent='✅ Accept quest';
+      b.addEventListener('click',()=>{ q.status='active'; saveGame(); toast('📋 Quest accepted: bring '+def.count+'× '+CROPS[def.item].name+' to '+v.name); openDialogue(vid); });
+      qd.appendChild(p); qd.appendChild(b);
+    } else if(q.status==='active'){
+      const have=S.inv[def.item]||0;
+      const p=document.createElement('p'); p.innerHTML='📋 <b>Quest:</b> Bring '+def.count+'× '+CROPS[def.item].emoji+' '+CROPS[def.item].name+' — you have '+have+'.';
+      qd.appendChild(p);
+      if(have>=def.count){
+        const b=document.createElement('button'); b.className='bigbtn'; b.textContent='🎁 Deliver '+CROPS[def.item].name+' ×'+def.count;
+        b.addEventListener('click',()=>{ deliverQuest(q.id); });
+        qd.appendChild(b);
+      }
+    } else if(q.status==='done'){
+      const p=document.createElement('p'); p.innerHTML='✅ Quest complete — thank you!'; qd.appendChild(p);
+    }
+  }
+  openPanel('dlgOv'); refreshHUD();
+}
+function giveGift(vid,item){
+  const v=VILL_BY_ID[vid], f=friendOf(vid), stamp=dayStamp();
+  if(f.gifted===stamp){ toast('🎁 You already gave '+v.name+' a gift today!'); sfx('error'); return 0; }
+  if(!(S.inv[item]>0)){ toast('😕 None of that to give'); return 0; }
+  let pts, tier;
+  if(v.loves.includes(item)||(vid==='theo'&&!!FISH[item])){ pts=80; tier='loved'; }       // Theo loves any fish (DESIGN §6)
+  else if(v.likes.includes(item)||!!RECIPES[item]){ pts=45; tier='liked'; }              // cooked dishes are always liked
+  else { pts=20; tier='nice'; }
+  const bday=isBirthday(v); if(bday) pts*=5;
+  S.inv[item]--; f.gifted=stamp; S.stats.giftsGiven++;
+  addFriendship(vid,pts); saveGame(); sfx('pop'); checkAchievements();
+  const reaction=tier==='loved'?'💖 “My absolute favourite! Thank you!”':(tier==='liked'?'💛 “Ooh, I really like this!”':'🙂 “For me? How kind!”');
+  toast('🎁 Gave '+itemDef(item).name+' to '+v.name+' — +'+pts+' friendship'+(bday?' (🎂 birthday ×5!)':''),3200);
+  $('dlgLine').textContent=reaction;
+  openDialogueRefreshOnly(vid);
+  return pts;
+}
+function openDialogueRefreshOnly(vid){ const keep=$('dlgLine').textContent; openDialogue(vid,true); $('dlgLine').textContent=keep; }
+function deliverQuest(qid){
+  const q=S.quests.find(x=>x.id===qid); if(!q||q.status!=='active') return false;
+  const def=QUEST_DEFS.find(x=>x.id===qid);
+  if((S.inv[def.item]||0)<def.count){ toast('😕 Not enough '+CROPS[def.item].name+' yet'); return false; }
+  S.inv[def.item]-=def.count; q.status='done'; S.stats.questsDone++;
+  S.gold+=def.gold; S.stats.goldEarned+=def.gold; addFriendship(def.villager,def.points);
+  sfx('coin'); saveGame();
+  toast('✅ Quest done! '+VILL_BY_ID[def.villager].name+': “'+def.thanks+'” 🪙 +'+def.gold+'g 💛 +'+def.points,3800);
+  openDialogue(def.villager,true); refreshHUD(); return true;
+}
+function renderPauseExtras(){
+  // Batch 5: sync the volume sliders with the saved settings
+  const mv=$('musicVol'), sv=$('sfxVol');
+  if(mv){ mv.value=Math.round((typeof S.settings.musicVol==='number'?S.settings.musicVol:1)*100); $('musicVolVal').textContent=mv.value+'%'; }
+  if(sv){ sv.value=Math.round((typeof S.settings.sfxVol==='number'?S.settings.sfxVol:1)*100); $('sfxVolVal').textContent=sv.value+'%'; }
+  $('pauseWeather').innerHTML='Today: '+(WEATHER_EMOJI[S.weather]||'')+' <b>'+S.weather+'</b> · Tomorrow: '+(WEATHER_EMOJI[S.forecast]||'')+' <b>'+S.forecast+'</b>'+(WEATHER_WET[S.forecast]?' — rain waters crops! 💧':'');
+  const fl=$('friendList'); fl.innerHTML=VILLAGERS.map(v=>{
+    const f=S.friendship[v.id]; const pts=f?f.points:0;
+    return '<div class="shoprow"><div class="ic">'+(isBirthday(v)?'🎂':'🙂')+'</div><div class="inf"><b>'+v.name+'</b><small>🎂 '+v.birthday.season+' '+v.birthday.day+' · loves '+itemDef(v.loves[0]).emoji+' '+itemDef(v.loves[0]).name+'</small></div><div><b>'+'💛'.repeat(Math.min(10,Math.floor(pts/100)))+'</b> '+pts+' pts</div></div>';
+  }).join('');
+  renderStats();
+  const ql=$('questList'); ql.innerHTML=S.quests.map(q=>{
+    const def=QUEST_DEFS.find(x=>x.id===q.id);
+    return '<p>📋 <b>'+VILL_BY_ID[def.villager].name+':</b> '+def.ask+' — <b>'+q.status+'</b></p>';
+  }).join('');
 }
 
 /* ---------------- Shop & inventory panels ---------------- */
 function openShop(){
   $('shopGold').textContent=S.gold;
   const rows=$('shopRows'); rows.innerHTML='';
-  for(const id of Object.keys(CROPS)){
+  const head=document.createElement('p'); head.innerHTML='<b>'+SEASON_EMOJI[S.season]+' '+S.season+' seeds in stock</b> — stock rotates each season!';
+  rows.appendChild(head);
+  for(const id of Object.keys(CROPS).filter(k=>cropInSeason(k,S.season))){
     const c=CROPS[id];
     const row=document.createElement('div'); row.className='shoprow';
     row.innerHTML='<div class="ic">'+c.emoji+'</div><div class="inf"><b>'+c.name+' Seeds</b><small>'+c.season+' · grows in '+c.growDays+' days · sells for '+c.sell+'g · you have ×'+S.seeds[id]+'</small></div>';
@@ -410,8 +1315,40 @@ function openShop(){
     row.appendChild(b); rows.appendChild(row);
   }
   const swap=document.createElement('button'); swap.className='bigbtn alt'; swap.textContent='🔄 Planting crop: '+CROPS[S.seedCrop].name+' — tap to switch';
-  swap.addEventListener('click',()=>{ const ids=Object.keys(CROPS); S.seedCrop=ids[(ids.indexOf(S.seedCrop)+1)%ids.length]; openShop(); toast('🌱 Now planting: '+CROPS[S.seedCrop].name); });
+  swap.addEventListener('click',()=>{ const ids=Object.keys(CROPS).filter(k=>cropInSeason(k,S.season)); S.seedCrop=ids[(ids.indexOf(S.seedCrop)+1)%ids.length]||ids[0]; openShop(); toast('🌱 Now planting: '+CROPS[S.seedCrop].name); });
   rows.appendChild(swap);
+  // Batch 3: animals & feed section
+  const ahead=document.createElement('h3'); ahead.textContent='🐔 Animals & Feed — pen is east of your plot!'; rows.appendChild(ahead);
+  for(const type of Object.keys(ANIMAL_DEFS)){
+    const def=ANIMAL_DEFS[type], owned=S.animals.filter(a=>a.type===type).length;
+    const row=document.createElement('div'); row.className='shoprow';
+    row.innerHTML='<div class="ic">'+def.emoji+'</div><div class="inf"><b>'+def.name+'</b><small>Leaves '+itemDef(def.produce).emoji+' '+itemDef(def.produce).name+' when fed · you have '+owned+' of '+def.max+'</small></div>';
+    const b=document.createElement('button'); b.className='buybtn'; b.textContent=owned>=def.max?'Pen full!':'Buy '+def.price+'g';
+    b.addEventListener('click',()=>{ audioInit(); if(buyAnimal(type)) openShop(); });
+    row.appendChild(b); rows.appendChild(row);
+  }
+  const hrow=document.createElement('div'); hrow.className='shoprow';
+  hrow.innerHTML='<div class="ic">🌾</div><div class="inf"><b>Hay Bale</b><small>Feed for one animal for one day · you have ×'+S.hay+'</small></div>';
+  const hb=document.createElement('button'); hb.className='buybtn'; hb.textContent='Buy 10g';
+  hb.addEventListener('click',()=>{ audioInit(); if(S.gold<10){ toast('🪙 Not enough gold for hay!'); sfx('error'); return; } S.gold-=10; S.hay++; sfx('coin'); toast('🌾 Bought a hay bale! (×'+S.hay+')'); openShop(); refreshHUD(); });
+  hrow.appendChild(hb); rows.appendChild(hrow);
+  // Batch 5: tool upgrades section
+  const thead=document.createElement('h3'); thead.textContent='🔧 Tool Upgrades — one-time buys, yours forever!'; rows.appendChild(thead);
+  for(const id of Object.keys(TOOL_UPGRADES)){
+    const u=TOOL_UPGRADES[id], lvl=toolLevel(id);
+    const row=document.createElement('div'); row.className='shoprow';
+    row.innerHTML='<div class="ic">'+u.emoji+'</div><div class="inf"><b>'+u.name+'</b><small>'+u.desc+' · '+(lvl>=2?'owned ✔ — Lv 2 active':'you have Lv 1')+'</small></div>';
+    if(lvl<2){ const b=document.createElement('button'); b.className='buybtn'; b.textContent='Buy '+u.cost+'g'; b.addEventListener('click',()=>{ audioInit(); if(buyToolUpgrade(id)) openShop(); }); row.appendChild(b); }
+    rows.appendChild(row);
+  }
+  const dhead=document.createElement('h3'); dhead.textContent='🎀 Decor — for your house & garden (toggle in the 🏠 House panel)'; rows.appendChild(dhead);
+  for(const id of Object.keys(DECOR)){
+    const d=DECOR[id], owned=!!S.decor[id];
+    const row=document.createElement('div'); row.className='shoprow';
+    row.innerHTML='<div class="ic">'+d.emoji+'</div><div class="inf"><b>'+d.name+'</b><small>'+(d.special?d.special+' — not for sale':'Appears at a fixed spot by your house')+' · '+(owned?'owned ✔':'')+'</small></div>';
+    if(!owned&&!d.special){ const b=document.createElement('button'); b.className='buybtn'; b.textContent='Buy '+d.price+'g'; b.addEventListener('click',()=>{ audioInit(); if(buyDecor(id)) openShop(); }); row.appendChild(b); }
+    rows.appendChild(row);
+  }
   renderInvInto($('shopInv'));
   openPanel('shopOv');
 }
@@ -419,24 +1356,44 @@ function renderInvInto(el){
   el.innerHTML='';
   const parts=[];
   for(const id of Object.keys(CROPS)) if(S.seeds[id]>0) parts.push(CROPS[id].emoji+' '+CROPS[id].name+' seeds ×'+S.seeds[id]);
-  for(const id of Object.keys(S.inv)) if(S.inv[id]>0) parts.push(CROPS[id].emoji+' '+CROPS[id].name+' ×'+S.inv[id]);
+  for(const id of Object.keys(S.inv)) if(S.inv[id]>0) parts.push(itemDef(id).emoji+' '+itemDef(id).name+' ×'+S.inv[id]);
+  if(S.hay>0) parts.push('🌾 Hay ×'+S.hay);
   const ship=Object.keys(S.shipping).filter(k=>S.shipping[k]>0);
-  if(ship.length) parts.push('📦 In bin: '+ship.map(k=>CROPS[k].emoji+'×'+S.shipping[k]).join(' '));
+  if(ship.length) parts.push('📦 In bin: '+ship.map(k=>itemDef(k).emoji+'×'+S.shipping[k]).join(' '));
   el.innerHTML=parts.length?parts.map(p=>'<span class="invchip">'+p+'</span>').join(''):'<span class="invchip">Empty — go grow something! 🌱</span>';
 }
 function openInv(){
   const sd=$('invSeeds'); sd.innerHTML='';
   for(const id of Object.keys(CROPS)) sd.innerHTML+='<span class="invchip">'+CROPS[id].emoji+' '+CROPS[id].name+' seeds ×'+S.seeds[id]+'</span>';
   renderInvInto($('invProd'));
+  const eat=$('invEat'); eat.innerHTML='';
+  const dishes=Object.keys(RECIPES).filter(id=>(S.inv[id]||0)>0);
+  if(!dishes.length) eat.innerHTML='<span class="invchip">No dishes yet — cook at the 🍳 stove by the house!</span>';
+  for(const id of dishes){
+    const b=document.createElement('button'); b.className='buybtn'; b.style.background='#c97a2e';
+    b.textContent=itemDef(id).emoji+' Eat '+itemDef(id).name+' ×'+S.inv[id]+' (⚡+'+itemDef(id).stamina+')';
+    b.addEventListener('click',()=>{ if(eatItem(id)) openInv(); });
+    eat.appendChild(b);
+  }
   openPanel('invOv');
 }
 
 /* ---------------- Sleep / overnight ---------------- */
 function sleep(){
   closePanels(); sfx('sleep');
+  fishing=null;
+  const stampBefore=dayStamp(); // the day that just ended (for animal feeding)
+  // Batch 3: fed animals leave produce at the pen overnight
+  let eggsMade=0, milkMade=0;
+  for(const a of S.animals){
+    if(a.fedDay===stampBefore){
+      if(a.type==='chicken'){ S.produce.egg=(S.produce.egg||0)+1; eggsMade++; }
+      else if(a.type==='cow'){ S.produce.milk=(S.produce.milk||0)+1; milkMade++; }
+    }
+  }
   // Shipping sells
   let earned=0, sold=0;
-  for(const k of Object.keys(S.shipping)){ earned+=S.shipping[k]*CROPS[k].sell; sold+=S.shipping[k]; }
+  for(const k of Object.keys(S.shipping)){ earned+=S.shipping[k]*itemDef(k).sell; sold+=S.shipping[k]; }
   S.shipping={}; S.gold+=earned; S.stats.goldEarned+=earned;
   // Crops grow if watered
   let grew=0, ready=0;
@@ -448,13 +1405,43 @@ function sleep(){
     }
     tile.watered=false;
   }
-  // Advance date
+  // Advance date + season roll
+  const prevSeason=S.season;
   S.day++; if(S.day>28){ S.day=1; const i=SEASONS.indexOf(S.season); S.season=SEASONS[(i+1)%4]; if(S.season==='Spring')S.year++; }
+  const seasonChanged=S.season!==prevSeason;
+  let withered=0;
+  if(seasonChanged){
+    for(const k of Object.keys(S.tiles)){
+      const tile=S.tiles[k];
+      if(tile.crop&&!cropInSeason(tile.crop,S.season)){ tile.crop=null; tile.stage=0; tile.days=0; withered++; }
+    }
+    if(!cropInSeason(S.seedCrop,S.season)){ const inS=Object.keys(CROPS).find(k=>cropInSeason(k,S.season)); if(inS)S.seedCrop=inS; }
+  }
+  // Weather: today's forecast becomes today; roll a new tomorrow
+  S.weather=S.forecast||rollWeather(S.season); S.forecast=rollWeather(S.season);
+  let rained=false;
+  if(WEATHER_WET[S.weather]){
+    rained=true;
+    for(const k of Object.keys(S.tiles)){ const tile=S.tiles[k]; if(tile.tilled&&(tile.crop||tile.tilled)) tile.watered=true; }
+  }
   S.minutes=360; S.stamina=S.maxStamina; S.stats.sleeps++;
   player.x=240; player.y=440; player.dir='down';
-  saveGame();
+  // Reset villager positions to morning waypoints
+  for(const vr of villagerRT){ vr.x=vr.def.wp[0][0]; vr.y=vr.def.wp[0][1]; }
+  // Batch 3: fresh forage sprouts for the new day/season
+  S.forage=spawnForage();
+  // Batch 4: festival state resets for the new day; a festival morning gets a toast + jingle
+  ensureFestivalState();
+  const festToday=currentFestival();
+  saveGame(); checkAchievements();
+  if(festToday) setTimeout(()=>{ sfx('festival'); toast(festToday.emoji+' Festival day! It\'s the '+festToday.name+' in the village square today — '+festToday.desc,4400); },900);
   if(earned>0){ sfx('coin'); toast('🌙 Slept well! Shipped goods sold for 🪙 '+earned+'g'+(grew?' · '+grew+' crop'+(grew>1?'s':'')+' grew!':'')+(ready?' · '+ready+' ready to harvest! 🎉':''),3600); }
   else toast('🌅 Good morning! '+SEASON_EMOJI[S.season]+' '+S.season+' Day '+S.day+(grew?' · '+grew+' crops grew overnight 🌱':''),3200);
+  if(seasonChanged) setTimeout(()=>toast('🍂 Season change: welcome to '+SEASON_EMOJI[S.season]+' '+S.season+(S.season==='Spring'?' of Year '+S.year:'')+'!'+(withered?' '+withered+' out-of-season crop'+(withered>1?'s':'')+' withered into the compost — no hard feelings, plant for the new season!':''),3800),600);
+  if(rained) setTimeout(()=>toast((WEATHER_EMOJI[S.weather]||'')+' '+S.weather+' today — all your crops were watered for free! 🔮 Tomorrow: '+S.forecast,3400),seasonChanged?1400:500);
+  const bday=VILLAGERS.filter(v=>isBirthday(v));
+  if(bday.length) setTimeout(()=>toast('🎂 Birthday today: '+bday.map(v=>v.name).join(', ')+'! A loved gift today = 5× friendship 💛',3600),rained?2200:1200);
+  if(eggsMade||milkMade) setTimeout(()=>toast('🌅 Morning at the pen: '+(eggsMade?'🥚 '+eggsMade+' egg'+(eggsMade>1?'s':'')+' ':'')+(milkMade?'🥛 '+milkMade+' milk ':'')+'waiting for you — visit the 🐔 pen to collect!',3600),2800);
   refreshHUD();
 }
 
@@ -463,7 +1450,40 @@ function saveGame(){ try{ localStorage.setItem(SAVE_KEY,JSON.stringify(S)); }cat
 function loadGame(){
   try{ const raw=localStorage.getItem(SAVE_KEY); if(!raw) return false;
     const data=JSON.parse(raw); if(!data||!data.started) return false;
-    S=Object.assign(freshState(),data); return true;
+    const base=freshState();
+    const defStats=base.stats, defSettings=base.settings; // pristine defaults (Object.assign below replaces base's refs)
+    S=Object.assign(base,data);
+    // Batch 2 migration: deep-merge nested defaults so Batch 1 saves keep gold/day/inventory
+    S.seeds=Object.assign({parsnip:15,potato:0,strawberry:0,corn:0,melon:0,tomato:0,pumpkin:0,carrot:0,wheat:0},data.seeds||{});
+    S.stats=Object.assign({},defStats,data.stats||{});
+    S.settings=Object.assign({},defSettings,data.settings||{});
+    if(!S.forecast) S.forecast=rollWeather(S.season);
+    if(!S.friendship||Array.isArray(S.friendship)) S.friendship={};
+    if(!Array.isArray(S.quests)||!S.quests.length) S.quests=QUEST_DEFS.map(q=>({id:q.id,status:'available'}));
+    for(const qd of QUEST_DEFS) if(!S.quests.find(q=>q.id===qd.id)) S.quests.push({id:qd.id,status:'available'});
+    // Batch 3 migration: default the new fields so Batch 1/2 saves keep everything
+    if(typeof S.hay!=='number') S.hay=0;
+    if(!S.produce||typeof S.produce!=='object') S.produce={egg:0,milk:0};
+    if(typeof S.produce.egg!=='number') S.produce.egg=0;
+    if(typeof S.produce.milk!=='number') S.produce.milk=0;
+    if(!Array.isArray(S.forage)) S.forage=[];
+    if(!Array.isArray(S.animals)) S.animals=[];
+    // Batch 4 migration: default house/decor/collection/festival fields; recalc stamina cap from tier
+    if(typeof S.houseTier!=='number') S.houseTier=0;
+    if(!S.decor||typeof S.decor!=='object'||Array.isArray(S.decor)) S.decor={};
+    if(!S.decorOn||typeof S.decorOn!=='object'||Array.isArray(S.decorOn)) S.decorOn={};
+    if(!S.collection||typeof S.collection!=='object'||Array.isArray(S.collection)) S.collection={};
+    if(!S.collectionMilestones||typeof S.collectionMilestones!=='object') S.collectionMilestones={};
+    if(typeof S.title!=='string') S.title='';
+    if(!S.festival||typeof S.festival!=='object') S.festival=freshFestivalState('');
+    S.maxStamina=100+(S.houseTier>=2?10:0)+(S.houseTier>=3?10:0);
+    if(S.stamina>S.maxStamina) S.stamina=S.maxStamina;
+    // Batch 5 migration: tool levels default to 1; volume settings default to full (settings already deep-merged above)
+    if(!S.tools||typeof S.tools!=='object'||Array.isArray(S.tools)) S.tools={hoe:1,can:1,rod:1};
+    for(const tid of ['hoe','can','rod']) if(typeof S.tools[tid]!=='number') S.tools[tid]=1;
+    if(typeof S.settings.musicVol!=='number') S.settings.musicVol=1;
+    if(typeof S.settings.sfxVol!=='number') S.settings.sfxVol=1;
+    S.v=5; return true;
   }catch(e){ return false; }
 }
 function hasSave(){ try{ return !!localStorage.getItem(SAVE_KEY); }catch(e){ return false; } }
@@ -478,7 +1498,7 @@ window.addEventListener('keydown',e=>{
   const tk=TOOLS.find(t=>t.key===e.key); if(tk) selectTool(tk.id);
   if(e.key==='b'||e.key==='B') panelOpen?closePanels():openInv();
   if(e.key==='m'||e.key==='M') toggleMusic();
-  if(e.key==='Escape') panelOpen?closePanels():openPanel('pauseOv');
+  if(e.key==='Escape'){ if(panelOpen)closePanels(); else { renderPauseExtras(); openPanel('pauseOv'); } }
 });
 window.addEventListener('keyup',e=>{ keys[e.key.toLowerCase()]=false; });
 /* Seed tool double-tap / key 2 cycles crop when already selected */
@@ -505,7 +1525,7 @@ $('toolbar').addEventListener('click',e=>{
   // handled per-button; seed cycling via shop + keyboard below
 });
 window.addEventListener('keydown',e=>{
-  if(e.key==='2'&&curTool==='seed'&&!e.repeat){ const ids=Object.keys(CROPS); S.seedCrop=ids[(ids.indexOf(S.seedCrop)+1)%ids.length]; toast('🌱 Now planting: '+CROPS[S.seedCrop].emoji+' '+CROPS[S.seedCrop].name+' (×'+S.seeds[S.seedCrop]+')'); }
+  if(e.key==='2'&&curTool==='seed'&&!e.repeat){ const ids=Object.keys(CROPS).filter(k=>cropInSeason(k,S.season)); if(ids.length){ S.seedCrop=ids[(ids.indexOf(S.seedCrop)+1)%ids.length]||ids[0]; toast('🌱 Now planting: '+CROPS[S.seedCrop].emoji+' '+CROPS[S.seedCrop].name+' (×'+S.seeds[S.seedCrop]+')'); } }
 });
 
 /* ---------------- Buttons ---------------- */
@@ -514,9 +1534,19 @@ function toggleMusic(){
   if(musicOn){ audioInit(); startMusic(); } else stopMusic();
 }
 $('musBtn').addEventListener('click',()=>{ toggleMusic(); });
+$('musicVol').addEventListener('input',e=>{ S.settings.musicVol=e.target.value/100; $('musicVolVal').textContent=e.target.value+'%'; audioInit(); applyVolumes(); saveGame(); });
+$('sfxVol').addEventListener('input',e=>{ S.settings.sfxVol=e.target.value/100; $('sfxVolVal').textContent=e.target.value+'%'; audioInit(); applyVolumes(); saveGame(); if(sfxOn) sfx('pop'); });
 $('sfxBtn').addEventListener('click',()=>{ sfxOn=!sfxOn; S.settings.sfx=sfxOn; $('sfxBtn').textContent=sfxOn?'🔊':'🔕'; if(sfxOn)sfx('pop'); });
 $('invBtn').addEventListener('click',()=>openInv());
-$('pauseBtn').addEventListener('click',()=>openPanel('pauseOv'));
+$('pauseBtn').addEventListener('click',()=>{ renderPauseExtras(); openPanel('pauseOv'); });
+$('dlgClose').addEventListener('click',closePanels);
+$('houseClose').addEventListener('click',closePanels);
+$('houseSleep').addEventListener('click',()=>{ sleep(); });
+$('houseCook').addEventListener('click',()=>{ closePanels(); openCook(); });
+$('collClose').addEventListener('click',closePanels);
+$('festClose').addEventListener('click',closePanels);
+$('cookClose').addEventListener('click',closePanels);
+$('animalClose').addEventListener('click',closePanels);
 $('shopClose').addEventListener('click',closePanels);
 $('invClose').addEventListener('click',closePanels);
 $('pauseClose').addEventListener('click',closePanels);
@@ -524,10 +1554,23 @@ $('saveBtn').addEventListener('click',()=>{ saveGame(); sfx('coin'); toast('💾
 $('sleepBtn').addEventListener('click',()=>{ sleep(); });
 $('newBtn').addEventListener('click',()=>{ audioInit(); S=freshState(); beginGame(); toast('🌱 Welcome to Sproutvale! Hoe the soil patch, plant your parsnips, water them, then sleep at the house door.',4200); });
 $('contBtn').addEventListener('click',()=>{ audioInit(); if(loadGame()){ musicOn=S.settings.music!==false; sfxOn=S.settings.sfx!==false; $('musBtn').textContent=musicOn?'🎵':'🔇'; $('sfxBtn').textContent=sfxOn?'🔊':'🔕'; beginGame(); toast('📂 Welcome back to Sproutvale!'); } else toast('😕 No save found yet — start a New Game!'); });
+function refreshTitleSummary(){
+  const el=$('saveSummary'); if(!el) return;
+  try{
+    const raw=localStorage.getItem(SAVE_KEY); if(!raw){ el.style.display='none'; return; }
+    const d=JSON.parse(raw); if(!d||!d.started){ el.style.display='none'; return; }
+    el.style.display='block';
+    el.textContent='📂 Your farm: '+(SEASON_EMOJI[d.season]||'')+' '+d.season+' · Day '+d.day+' · Year '+(d.year||1)+' · 🪙 '+d.gold+'g — tap Continue!';
+  }catch(e){ el.style.display='none'; }
+}
 function beginGame(){
+  applyVolumes();
   started=true; $('title').style.display='none';
   $('hud').style.display='flex'; $('toolbar').style.display='flex';
+  if(!Array.isArray(S.forage)||!S.forage.length) S.forage=spawnForage();
+  ensureFestivalState();
   buildToolbar(); refreshHUD(); saveGame();
+  { const f=currentFestival(); if(f) setTimeout(()=>toast(f.emoji+' Festival day! It\'s the '+f.name+' at the square — '+f.desc,4000),700); }
   if(AC&&musicOn) startMusic();
 }
 
@@ -577,15 +1620,246 @@ function drawWorld(camX,camY){
   // fountain
   ctx.fillStyle='#aebfd0'; ctx.beginPath(); ctx.arc(X(1002),Y(492),24,0,7); ctx.fill();
   ctx.fillStyle=P.water; ctx.beginPath(); ctx.arc(X(1002),Y(492),17,0,7); ctx.fill();
+  // Batch 3: animal pen + kitchen stove
+  drawPen(X(PEN.x),Y(PEN.y));
+  drawStove(X(292),Y(446));
+  drawHouseExtras(X(120),Y(300));
+  drawDecorItems(X,Y);
+  if(currentFestival()) drawFestivalDecor(X,Y);
   // trees
   for(const t of trees) drawTree(X(t.x),Y(t.y),P);
+  // Batch 3: forage nodes (sparkly seasonal finds)
+  for(const n of S.forage) drawForageNode(X(n.x),Y(n.y),n);
   // interactable labels
   ctx.font='bold 13px sans-serif'; ctx.textAlign='center';
   for(const it of interactables){
     const near=rectHit({x:player.x-8,y:player.y-8,w:player.w+16,h:player.h+16},it);
     if(near){ ctx.fillStyle='rgba(20,32,18,.85)'; rr(X(it.x+it.w/2)-52,Y(it.y)-30,104,22,11); ctx.fill(); ctx.fillStyle='#ffe98a'; ctx.fillText(it.label,X(it.x+it.w/2),Y(it.y)-14); }
   }
-  drawPlayer(X(player.x),Y(player.y));
+  // villagers (sorted with player by y for simple depth)
+  const drawables=villagerRT.map(vr=>({y:vr.y,fn:()=>drawVillager(X(vr.x),Y(vr.y),vr)}));
+  S.animals.forEach((a,i)=>{ const r=animalRT[i]; if(r) drawables.push({y:r.y,fn:()=>drawAnimal(X(r.x),Y(r.y),a,r)}); });
+  drawables.push({y:player.y,fn:()=>drawPlayer(X(player.x),Y(player.y))});
+  drawables.sort((a,b)=>a.y-b.y); for(const d of drawables) d.fn();
+  // winter frozen pond shine
+  if(S.season==='Winter'){ ctx.fillStyle='rgba(255,255,255,.45)'; rr(X(790),Y(910),180,14,7); ctx.fill(); rr(X(960),Y(1000),220,12,6); ctx.fill(); }
+  drawFishingWorld(camX,camY);
+}
+function drawHouseExtras(x,y){
+  const tier=S.houseTier;
+  if(tier>=3){ // stone path from the door + lantern glow posts
+    ctx.fillStyle='#b9b3a4'; for(let i=0;i<4;i++){ ctx.beginPath(); ctx.ellipse(x+110,y+176+i*18,17,7,(i%2?0.2:-0.2),0,7); ctx.fill(); }
+    ctx.fillStyle='#5a4632'; ctx.fillRect(x+18,y+112,5,26); ctx.fillRect(x+198,y+112,5,26);
+    ctx.fillStyle='rgba(255,205,90,.85)'; ctx.beginPath(); ctx.arc(x+20,y+108,7,0,7); ctx.arc(x+200,y+108,7,0,7); ctx.fill();
+    ctx.fillStyle='rgba(255,205,90,.20)'; ctx.beginPath(); ctx.arc(x+20,y+108,15,0,7); ctx.arc(x+200,y+108,15,0,7); ctx.fill();
+  }
+  if(tier>=1){ // bigger look: side extension + flower boxes under windows
+    ctx.fillStyle='#8a623d'; rr(x+214,y+52,44,68,5); ctx.fill();
+    ctx.fillStyle=PALETTES[S.season].roof; ctx.beginPath(); ctx.moveTo(x+208,y+58); ctx.lineTo(x+236,y+30); ctx.lineTo(x+264,y+58); ctx.closePath(); ctx.fill();
+    ctx.fillStyle='#7c5228'; rr(x+14,y+76,38,10,3); ctx.fill(); rr(x+168,y+76,38,10,3); ctx.fill();
+    ctx.fillStyle='#e83e56'; ctx.beginPath(); ctx.arc(x+20,y+74,4,0,7); ctx.arc(x+44,y+74,4,0,7); ctx.fill();
+    ctx.fillStyle='#ffb7d5'; ctx.beginPath(); ctx.arc(x+32,y+72,4,0,7); ctx.arc(x+180,y+72,4,0,7); ctx.fill();
+    ctx.fillStyle='#ffd94d'; ctx.beginPath(); ctx.arc(x+194,y+74,4,0,7); ctx.fill();
+    ctx.font='bold 11px sans-serif'; ctx.textAlign='center';
+    const tl=tier>=3?'🏰 MANOR':(tier>=2?'🏡 FARMHOUSE':'🏠 COTTAGE'); const twd=ctx.measureText(tl).width+14;
+    ctx.fillStyle='rgba(20,32,18,.78)'; rr(x+110-twd/2,y+142,twd,17,8); ctx.fill();
+    ctx.fillStyle='#ffe98a'; ctx.fillText(tl,x+110,y+155);
+  }
+  if(tier>=2){ // porch + chimney with drifting smoke
+    ctx.fillStyle='#a5763a'; rr(x-6,y+112,232,14,4); ctx.fill();
+    ctx.fillStyle='#7c5228'; ctx.fillRect(x+2,y+84,6,30); ctx.fillRect(x+212,y+84,6,30);
+    ctx.fillStyle='#8a8a92'; ctx.fillRect(x+158,y-26,20,34);
+    const t=Date.now()/900;
+    ctx.fillStyle='rgba(240,240,240,.65)';
+    for(let i=0;i<3;i++){ const px=x+168+Math.sin(t+i)*5, py=y-34-i*15-((t*8)%10); ctx.beginPath(); ctx.arc(px,py,6+i*2.4,0,7); ctx.fill(); }
+  }
+}
+function drawDecorItems(X,Y){
+  for(const id of Object.keys(DECOR)){
+    if(!S.decor[id]||!S.decorOn[id]) continue;
+    const d=DECOR[id], x=X(d.x), y=Y(d.y);
+    ctx.fillStyle='rgba(0,0,0,.16)'; ctx.beginPath(); ctx.ellipse(x,y+8,13,4,0,0,7); ctx.fill();
+    if(id==='bench'){ ctx.fillStyle='#8a5a2a'; ctx.fillRect(x-20,y-4,40,7); ctx.fillRect(x-20,y+6,40,5); ctx.fillRect(x-17,y+11,5,9); ctx.fillRect(x+12,y+11,5,9); }
+    ctx.font='22px sans-serif'; ctx.textAlign='center'; ctx.fillText(d.emoji,x,y+6);
+    if(id==='lantern'||id==='gold_lantern'){ ctx.fillStyle='rgba(255,205,90,.22)'; ctx.beginPath(); ctx.arc(x,y,17+Math.sin(Date.now()/400)*2,0,7); ctx.fill(); }
+  }
+}
+function drawFestivalDecor(X,Y){
+  const f=currentFestival(); if(!f) return;
+  // bunting across the square
+  const cols=['#e83e56','#ffd94d','#69d66f','#57b7e8','#c65b8a'];
+  for(let row=0;row<2;row++){
+    const y0=Y(414+row*26);
+    ctx.strokeStyle='rgba(90,60,20,.7)'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(X(1086),y0); ctx.quadraticCurveTo(X(1300),y0+26,X(1514),y0); ctx.stroke();
+    for(let i=0;i<12;i++){ const t=i/11, bx=X(1086+428*t), by=y0+Math.sin(t*Math.PI)*13; ctx.fillStyle=cols[(i+row)%5]; ctx.beginPath(); ctx.moveTo(bx-8,by); ctx.lineTo(bx+8,by); ctx.lineTo(bx,by+14); ctx.closePath(); ctx.fill(); }
+  }
+  // market stalls at the square edges
+  for(const sx of [1110,1400]){
+    ctx.fillStyle='#a5763a'; rr(X(sx),Y(648),74,34,4); ctx.fill();
+    ctx.fillStyle=cols[sx%5]; ctx.beginPath(); ctx.moveTo(X(sx)-5,Y(650)); ctx.lineTo(X(sx)+37,Y(628)); ctx.lineTo(X(sx)+79,Y(650)); ctx.closePath(); ctx.fill();
+    ctx.font='15px sans-serif'; ctx.textAlign='center'; ctx.fillText(f.emoji,X(sx)+37,Y(670));
+  }
+  // Winter lanterns (lit glow / unlit post)
+  if(f.id==='winter_lights'){
+    const fs=S.festival&&Array.isArray(S.festival.lanterns)?S.festival.lanterns:[];
+    LANTERN_POS.forEach((lp,i)=>{
+      const x=X(lp[0]), y=Y(lp[1]), lit=!!fs[i];
+      ctx.fillStyle='#5a4632'; ctx.fillRect(x-2,y-8,4,26);
+      if(lit){ ctx.fillStyle='rgba(255,205,90,.30)'; ctx.beginPath(); ctx.arc(x,y-12,19+Math.sin(Date.now()/350+i)*2,0,7); ctx.fill(); }
+      ctx.font='18px sans-serif'; ctx.textAlign='center'; ctx.fillText(lit?'🏮':'🪔',x,y-4);
+    });
+  }
+  if(f.id==='sun_fair'){ ctx.font='26px sans-serif'; ctx.textAlign='center'; ctx.fillText('🎯',X(1290),Y(590)); }
+  if(f.id==='harvest_fair'){ ctx.font='26px sans-serif'; ctx.textAlign='center'; ctx.fillText('🏆',X(1290),Y(590)); }
+  if(f.id==='flower_dance'){ ctx.font='20px sans-serif'; ctx.textAlign='center'; for(let i=0;i<6;i++) ctx.fillText('🌸',X(1120+i*72),Y(676)+Math.sin(Date.now()/500+i)*3); }
+}
+function drawRingBar(){
+  if(!ring) return;
+  const bw=Math.min(430,VW-28), bh=70, bx=(VW-bw)/2, by=VH-178;
+  ctx.fillStyle='rgba(20,32,18,.90)'; rr(bx,by,bw,bh,16); ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,.4)'; ctx.lineWidth=2; rr(bx,by,bw,bh,16); ctx.stroke();
+  ctx.fillStyle='#fff'; ctx.font='bold 14px sans-serif'; ctx.textAlign='center';
+  ctx.fillText('🎯 Ring Toss — press USE to toss into the gold zone!',VW/2,by+21);
+  const tx=bx+16, tw=bw-32, ty=by+34, th=18;
+  ctx.fillStyle='#5a4632'; rr(tx,ty,tw,th,9); ctx.fill();
+  ctx.fillStyle='#ffd94d'; rr(tx+ring.zoneStart*tw,ty,ring.zoneSize*tw,th,9); ctx.fill();
+  const mx=tx+ring.marker*tw;
+  ctx.font='17px sans-serif'; ctx.fillText('⭕',mx,ty-3);
+  ctx.fillStyle='#fff'; ctx.fillRect(mx-2,ty-4,4,th+8);
+}
+function drawFestivalBanner(){
+  const f=currentFestival(); if(!f||!started) return;
+  const txt=f.emoji+' '+f.name+' today! '+f.emoji;
+  ctx.font='bold 16px sans-serif'; ctx.textAlign='center';
+  const w=ctx.measureText(txt).width+32;
+  ctx.fillStyle='rgba(122,82,48,.92)'; rr((VW-w)/2,64,w,30,15); ctx.fill();
+  ctx.fillStyle='#ffe98a'; ctx.fillText(txt,VW/2,85);
+  if(performance.now()<spinUntil){ ctx.save(); ctx.translate(VW/2,VH-220); ctx.rotate((performance.now()/90)%6.28); ctx.font='34px sans-serif'; ctx.fillText('💃',0,0); ctx.restore(); }
+  if(performance.now()<fireworksUntil){
+    const cols=['#ffd94d','#e83e56','#69d66f','#57b7e8'];
+    for(let i=0;i<7;i++){ const fx=60+((i*97)%Math.max(80,VW-120)), fy=110+((i*53)%130), r=14+((performance.now()/22+i*7)%26);
+      ctx.strokeStyle=cols[i%4]; ctx.lineWidth=2.4; ctx.beginPath(); ctx.arc(fx,fy,r,0,7); ctx.stroke(); }
+  }
+}
+function drawPen(x,y){
+  ctx.fillStyle='#cbb27a'; rr(x+3,y+3,PEN.w-6,PEN.h-6,10); ctx.fill(); // straw ground
+  ctx.fillStyle='#b89a5e'; for(let i=0;i<14;i++){ ctx.beginPath(); ctx.ellipse(x+16+(i*53)%(PEN.w-24),y+18+(i*37)%(PEN.h-30),13,6,0,0,7); ctx.fill(); }
+  ctx.fillStyle='#8fb7d9'; rr(x+PEN.w-52,y+PEN.h-30,40,16,7); ctx.fill(); // water trough
+  ctx.fillStyle='#a5763a'; // fence rails
+  ctx.fillRect(x,y+8,PEN.w,6); ctx.fillRect(x,y+PEN.h-14,PEN.w,6); ctx.fillRect(x+2,y,6,PEN.h); ctx.fillRect(x+PEN.w-8,y,6,PEN.h);
+  ctx.fillStyle='#8a5a2a'; for(let px=0;px<=PEN.w;px+=28){ ctx.fillRect(x+px-3,y-4,7,16); ctx.fillRect(x+px-3,y+PEN.h-10,7,16); }
+  ctx.fillStyle='#7c5228'; rr(x+PEN.w/2-20,y-16,40,16,4); ctx.fill(); // gate sign board
+  ctx.fillStyle='#fff'; ctx.font='bold 10px sans-serif'; ctx.textAlign='center'; ctx.fillText('PEN',x+PEN.w/2,y-4);
+}
+function drawStove(x,y){
+  ctx.fillStyle='rgba(0,0,0,.18)'; ctx.beginPath(); ctx.ellipse(x+18,y+30,20,5,0,0,7); ctx.fill();
+  ctx.fillStyle='#5a5a66'; rr(x,y+8,36,22,4); ctx.fill();
+  ctx.fillStyle='#3c3c46'; rr(x+4,y+2,28,9,4); ctx.fill(); // pot lid band
+  ctx.fillStyle='#ffd94d'; ctx.beginPath(); ctx.arc(x+18,y+20,3,0,7); ctx.fill(); // cheery knob/flame window
+  const pu=Math.sin(Date.now()/500)*2;
+  ctx.fillStyle='rgba(255,255,255,.55)'; ctx.beginPath(); ctx.arc(x+26,y-4+pu,5,0,7); ctx.arc(x+31,y-10+pu,4,0,7); ctx.fill(); // steam
+}
+function drawForageNode(x,y,n){
+  const bob=Math.sin(Date.now()/350+x)*2.5, pulse=1+Math.sin(Date.now()/300+x)*0.18;
+  ctx.fillStyle='rgba(0,0,0,.16)'; ctx.beginPath(); ctx.ellipse(x,y+12,11,3.5,0,0,7); ctx.fill();
+  // warm glow patch + ring so finds pop against the grass
+  ctx.fillStyle='rgba(255,240,170,.38)'; ctx.beginPath(); ctx.arc(x,y+2,17*pulse,0,7); ctx.fill();
+  ctx.strokeStyle='rgba(255,215,80,.85)'; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(x,y+2,17*pulse,0,7); ctx.stroke();
+  ctx.font='21px sans-serif'; ctx.textAlign='center';
+  ctx.fillText(itemDef(n.item).emoji,x,y+9+bob);
+  ctx.font='12px sans-serif';
+  ctx.fillText('✨',x+15,y-5+bob*1.4); ctx.fillText('✨',x-15,y+3-bob);
+}
+function drawAnimal(x,y,a,r){
+  const bob=Math.sin(r.walkT*9)*1.2;
+  ctx.fillStyle='rgba(0,0,0,.20)'; ctx.beginPath(); ctx.ellipse(x,y+6,a.type==='cow'?24:14,5,0,0,7); ctx.fill();
+  if(a.type==='chicken'){
+    ctx.fillStyle='#fdfdf8'; ctx.beginPath(); ctx.ellipse(x,y-8+bob*0.3,13,10,0,0,7); ctx.fill(); // body
+    ctx.beginPath(); ctx.arc(x+10,y-16+bob*0.3,6.5,0,7); ctx.fill(); // head
+    ctx.fillStyle='#e83e56'; ctx.beginPath(); ctx.arc(x+10,y-22+bob*0.3,3,0,7); ctx.arc(x+13,y-21+bob*0.3,2.4,0,7); ctx.fill(); // comb
+    ctx.fillStyle='#f58a2e'; ctx.beginPath(); ctx.moveTo(x+16,y-16+bob*0.3); ctx.lineTo(x+21,y-14+bob*0.3); ctx.lineTo(x+16,y-12+bob*0.3); ctx.closePath(); ctx.fill(); // beak
+    ctx.fillStyle='#e8e4da'; ctx.beginPath(); ctx.ellipse(x-12,y-12+bob*0.3,6,4,-0.7,0,7); ctx.fill(); // tail
+    ctx.fillStyle='#2c2c2c'; ctx.beginPath(); ctx.arc(x+11,y-17+bob*0.3,1.4,0,7); ctx.fill();
+  } else {
+    ctx.fillStyle='#fdfdf8'; rr(x-24,y-24+bob*0.3,48,30,12); ctx.fill(); // body
+    ctx.fillStyle='#8a5a3a'; ctx.beginPath(); ctx.ellipse(x-8,y-14+bob*0.3,9,6,0.4,0,7); ctx.ellipse(x+12,y-20+bob*0.3,7,5,-0.3,0,7); ctx.fill(); // spots
+    ctx.fillStyle='#fdfdf8'; rr(x+16,y-30+bob*0.3,20,18,7); ctx.fill(); // head
+    ctx.fillStyle='#f2b8c6'; rr(x+22,y-18+bob*0.3,14,8,4); ctx.fill(); // muzzle
+    ctx.fillStyle='#e8dcc0'; ctx.beginPath(); ctx.moveTo(x+17,y-29+bob*0.3); ctx.lineTo(x+12,y-35+bob*0.3); ctx.lineTo(x+20,y-33+bob*0.3); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(x+35,y-29+bob*0.3); ctx.lineTo(x+40,y-35+bob*0.3); ctx.lineTo(x+32,y-33+bob*0.3); ctx.closePath(); ctx.fill(); // horns
+    ctx.fillStyle='#2c2c2c'; ctx.beginPath(); ctx.arc(x+23,y-24+bob*0.3,1.7,0,7); ctx.arc(x+31,y-24+bob*0.3,1.7,0,7); ctx.fill();
+    ctx.fillStyle='#5a4632'; ctx.fillRect(x-26,y-20+bob*0.3,3,14); // tail
+  }
+  ctx.font='bold 10px sans-serif'; ctx.textAlign='center';
+  const label=a.name+(a.fedDay===dayStamp()?' 🌾':'');
+  const wdt=ctx.measureText(label).width+10;
+  ctx.fillStyle='rgba(20,32,18,.66)'; rr(x-wdt/2,y-(a.type==='cow'?52:36),wdt,13,6); ctx.fill();
+  ctx.fillStyle='#fff'; ctx.fillText(label,x,y-(a.type==='cow'?42:26));
+}
+function fishingBobber(){
+  const dx=player.dir==='left'?-52:(player.dir==='right'?52:0);
+  const bx=player.x+player.w/2+dx;
+  const by=Math.max(POND_RECT.y+38,player.y+player.h+64);
+  return {x:bx,y:by};
+}
+function drawFishingWorld(camX,camY){
+  if(!fishing) return;
+  const b=fishingBobber(), X=v=>v-camX, Y=v=>v-camY;
+  const hx=player.x+player.w/2, hy=player.y+16;
+  ctx.strokeStyle='rgba(255,255,255,.75)'; ctx.lineWidth=1.6;
+  ctx.beginPath(); ctx.moveTo(X(hx),Y(hy)); ctx.quadraticCurveTo(X((hx+b.x)/2),Y(Math.min(hy,b.y)-26),X(b.x),Y(b.y)); ctx.stroke();
+  const bobY=Math.sin(Date.now()/280)*2.5;
+  if(fishing.phase==='bite'||fishing.phase==='bar'){
+    ctx.strokeStyle='rgba(255,255,255,.6)'; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.ellipse(X(b.x),Y(b.y),14+((Date.now()/9)%12),6+((Date.now()/9)%5),0,0,7); ctx.stroke();
+  }
+  ctx.fillStyle='#e83e56'; ctx.beginPath(); ctx.arc(X(b.x),Y(b.y)+bobY,6,0,Math.PI,true); ctx.fill();
+  ctx.fillStyle='#ffffff'; ctx.beginPath(); ctx.arc(X(b.x),Y(b.y)+bobY,6,Math.PI,0,true); ctx.fill();
+  if(fishing.phase==='bar'){
+    ctx.fillStyle='rgba(30,60,90,.5)'; ctx.beginPath(); ctx.ellipse(X(b.x)+Math.sin(Date.now()/300)*10,Y(b.y)+12,15,5,0,0,7); ctx.fill(); // fish shadow
+  }
+  if(fishing.phase==='bite'){
+    ctx.font='bold 34px sans-serif'; ctx.textAlign='center';
+    ctx.fillStyle='#ffd94d'; ctx.strokeStyle='rgba(60,40,0,.85)'; ctx.lineWidth=5;
+    const yy=Y(b.y)-26+Math.sin(Date.now()/90)*3;
+    ctx.strokeText('!',X(b.x),yy); ctx.fillText('!',X(b.x),yy);
+  }
+}
+function drawFishingBar(){
+  if(!fishing) return;
+  if(fishing.phase==='bite'){
+    const txt='❗ BITE! Press USE! ❗';
+    ctx.font='bold 21px sans-serif'; ctx.textAlign='center';
+    const w=ctx.measureText(txt).width+36;
+    ctx.fillStyle='rgba(20,32,18,.88)'; rr((VW-w)/2,118,w,38,19); ctx.fill();
+    ctx.fillStyle='#ffd94d'; ctx.fillText(txt,VW/2,144);
+    return;
+  }
+  if(fishing.phase!=='bar') return;
+  const bw=Math.min(430,VW-28), bh=70, bx=(VW-bw)/2, by=VH-178;
+  ctx.fillStyle='rgba(20,32,18,.90)'; rr(bx,by,bw,bh,16); ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,.4)'; ctx.lineWidth=2; rr(bx,by,bw,bh,16); ctx.stroke();
+  ctx.fillStyle='#fff'; ctx.font='bold 14px sans-serif'; ctx.textAlign='center';
+  ctx.fillText('🎣 '+FISH[fishing.fish].name+'! Stop the marker in the green — press USE!',VW/2,by+21);
+  const tx=bx+16, tw=bw-32, ty=by+34, th=18;
+  ctx.fillStyle='#274b63'; rr(tx,ty,tw,th,9); ctx.fill();
+  ctx.fillStyle='#69d66f'; rr(tx+fishing.zoneStart*tw,ty,fishing.zoneSize*tw,th,9); ctx.fill();
+  const mx=tx+fishing.marker*tw;
+  ctx.font='17px sans-serif'; ctx.fillText('🐟',mx,ty-3);
+  ctx.fillStyle='#fff'; ctx.fillRect(mx-2,ty-4,4,th+8);
+}
+function drawVillager(x,y,vr){
+  const v=vr.def, bob=Math.sin(vr.walkT*10)*1.5;
+  ctx.fillStyle='rgba(0,0,0,.20)'; ctx.beginPath(); ctx.ellipse(x+15,y+35,12,4,0,0,7); ctx.fill();
+  ctx.fillStyle=v.color; rr(x+5,y+18+bob*0.3,20,15,5); ctx.fill();
+  ctx.fillStyle='#f7c98d'; ctx.beginPath(); ctx.arc(x+15,y+11+bob*0.3,10,0,7); ctx.fill();
+  ctx.fillStyle=v.hair; ctx.beginPath(); ctx.arc(x+15,y+6+bob*0.3,11,Math.PI,0); ctx.fill(); ctx.fillRect(x+3,y+4+bob*0.3,24,4);
+  ctx.fillStyle='#2c2c2c'; ctx.beginPath(); ctx.arc(x+11,y+12+bob*0.3,1.6,0,7); ctx.arc(x+19,y+12+bob*0.3,1.6,0,7); ctx.fill();
+  ctx.font='bold 11px sans-serif'; ctx.textAlign='center';
+  const label=v.name+(isBirthday(v)?' 🎂':'');
+  const wdt=ctx.measureText(label).width+12;
+  ctx.fillStyle='rgba(20,32,18,.72)'; rr(x+15-wdt/2,y-18,wdt,15,7); ctx.fill();
+  ctx.fillStyle='#fff'; ctx.fillText(label,x+15,y-7);
 }
 function drawCrop(x,y,tile){
   const def=CROPS[tile.crop], st=tile.stage;
@@ -611,6 +1885,8 @@ function drawTree(x,y,P){
   ctx.fillStyle=P.tree; ctx.beginPath(); ctx.arc(x+22,y+24,24,0,7); ctx.fill();
   ctx.fillStyle=P.treeTop; ctx.beginPath(); ctx.arc(x+14,y+16,14,0,7); ctx.arc(x+30,y+14,12,0,7); ctx.fill();
   if(S.season==='Spring'){ ctx.fillStyle='#ffb7d5'; ctx.beginPath(); ctx.arc(x+10,y+22,3,0,7); ctx.arc(x+32,y+26,3,0,7); ctx.arc(x+22,y+8,3,0,7); ctx.fill(); }
+  if(S.season==='Winter'){ ctx.fillStyle='rgba(255,255,255,.85)'; ctx.beginPath(); ctx.arc(x+14,y+10,9,0,7); ctx.arc(x+30,y+9,7,0,7); ctx.fill(); }
+  if(S.season==='Fall'){ ctx.fillStyle='#e8a04c'; ctx.beginPath(); ctx.arc(x+10,y+26,3,0,7); ctx.arc(x+34,y+20,3,0,7); ctx.fill(); }
 }
 function drawPlayer(x,y){
   const bob=player.moving?Math.sin(player.walkT*14)*2:0;
@@ -653,7 +1929,8 @@ function loop(ts){
     return;
   }
   if(!panelOpen&&!paused){
-    // movement
+    // movement (rooted to the spot while fishing)
+    if(!fishing){
     let mx=0,my=0;
     if(keys['w']||keys['arrowup'])my-=1; if(keys['s']||keys['arrowdown'])my+=1;
     if(keys['a']||keys['arrowleft'])mx-=1; if(keys['d']||keys['arrowright'])mx+=1;
@@ -669,6 +1946,7 @@ function loop(ts){
       player.walkT+=dt; S.stats.steps+=dt*2;
       stepSndT-=dt; if(stepSndT<=0){ sfx('step'); stepSndT=0.34; }
     }
+    }
     // clock: 1 game minute ≈ 0.7 real sec
     minAcc+=dt;
     while(minAcc>=0.7){ minAcc-=0.7; S.minutes++;
@@ -676,16 +1954,50 @@ function loop(ts){
       if(S.minutes%10===0) refreshHUD();
     }
   }
+  if(!panelOpen&&!paused) updateVillagers(dt);
+  if(!panelOpen&&!paused){
+    updateFishing(ts);
+    if(ring){ ring.marker+=ring.dir*ring.speed*dt; if(ring.marker>1){ring.marker=1;ring.dir=-1;} if(ring.marker<0){ring.marker=0;ring.dir=1;} }
+    if(fishing&&fishing.phase==='bar'){
+      fishing.marker+=fishing.dir*fishing.speed*dt;
+      if(fishing.marker>1){ fishing.marker=1; fishing.dir=-1; }
+      if(fishing.marker<0){ fishing.marker=0; fishing.dir=1; }
+    }
+    syncAnimals(dt);
+  }
   // camera
   const camX=Math.max(0,Math.min(WORLD_W-VW,player.x+player.w/2-VW/2));
   const camY=Math.max(0,Math.min(WORLD_H-VH,player.y+player.h/2-VH/2));
   ctx.setTransform(DPR,0,0,DPR,0,0);
   drawWorld(camX,camY);
   dayTint();
+  drawWeatherFX(ts);
+  drawFishingBar();
+  drawRingBar();
+  drawFestivalBanner();
+}
+/* Weather particles: rain streaks / snowflakes / cloudy shade */
+const wxParts=[]; for(let i=0;i<90;i++) wxParts.push({x:Math.random(),y:Math.random(),s:0.5+Math.random()});
+function drawWeatherFX(ts){
+  if(S.weather==='Cloudy'){ ctx.fillStyle='rgba(90,100,110,.14)'; ctx.fillRect(0,0,VW,VH); return; }
+  if(S.weather==='Rain'||S.weather==='Storm'){
+    const n=S.weather==='Storm'?90:55;
+    ctx.strokeStyle='rgba(170,210,255,.55)'; ctx.lineWidth=2; ctx.beginPath();
+    for(let i=0;i<n;i++){ const p=wxParts[i]; const x=((p.x*VW + ts*0.02*p.s)%VW), y=((p.y*VH + ts*0.35*p.s)%VH);
+      ctx.moveTo(x,y); ctx.lineTo(x-4,y+14*p.s); }
+    ctx.stroke(); return;
+  }
+  if(S.weather==='Snow'){
+    ctx.fillStyle='rgba(255,255,255,.85)';
+    for(let i=0;i<70;i++){ const p=wxParts[i]; const x=((p.x*VW + Math.sin(ts*0.001+p.s*9)*14 + VW)%VW), y=((p.y*VH + ts*0.045*p.s)%VH);
+      ctx.beginPath(); ctx.arc(x,y,2.2*p.s+1,0,7); ctx.fill(); }
+    return;
+  }
 }
 resize(); requestAnimationFrame(loop);
 if(hasSave()) $('contBtn').textContent='📂 Continue — '+ 'your farm awaits!';
 else $('contBtn').style.opacity='.75';
+refreshTitleSummary();
 
 /* Debug hook for automated verification */
 window.SPROUTVALE_DEBUG={
@@ -704,6 +2016,88 @@ window.SPROUTVALE_DEBUG={
   closePanels:()=>closePanels(),
   setMinutes:m=>{ S.minutes=m; refreshHUD(); },
   save:()=>saveGame(),
+  // Batch 2 debug
+  setSeason:s=>{ S.season=s; if(!cropInSeason(S.seedCrop,s)){ const f=Object.keys(CROPS).find(k=>cropInSeason(k,s)); if(f)S.seedCrop=f; } refreshHUD(); },
+  setWeather:w=>{ S.weather=w; refreshHUD(); },
+  setForecast:w=>{ S.forecast=w; refreshHUD(); },
+  setDay:d=>{ S.day=d; ensureFestivalState(); refreshHUD(); },
+  setDate:(season,day)=>{ S.season=season; S.day=day; if(!cropInSeason(S.seedCrop,season)){ const f=Object.keys(CROPS).find(k=>cropInSeason(k,season)); if(f)S.seedCrop=f; } ensureFestivalState(); refreshHUD(); },
+  giveItem:(id,n)=>{ S.inv[id]=(S.inv[id]||0)+(n||1); refreshHUD(); },
+  giveSeed:(id,n)=>{ S.seeds[id]=(S.seeds[id]||0)+(n||1); refreshHUD(); },
+  getFriendship:()=>JSON.parse(JSON.stringify(S.friendship)),
+  getHearts:()=>{ const o={}; for(const v of VILLAGERS)o[v.id]=heartsOf(v.id); return o; },
+  talkTo:vid=>{ openDialogue(vid); return S.friendship[vid]?S.friendship[vid].points:0; },
+  giveGift:(vid,item)=>giveGift(vid,item),
+  getVillagers:()=>villagerRT.map(vr=>({id:vr.def.id,name:vr.def.name,x:Math.round(vr.x),y:Math.round(vr.y),target:villagerTarget(vr.def)})),
+  getQuests:()=>JSON.parse(JSON.stringify(S.quests)),
+  acceptQuest:qid=>{ const q=S.quests.find(x=>x.id===qid); if(q)q.status='active'; return !!q; },
+  deliverQuest:qid=>deliverQuest(qid),
+  openDialogue:vid=>openDialogue(vid),
+  dlgVillager:()=>dlgVillager,
+  // Batch 3 debug
+  startFishing:()=>{ curTool='rod'; buildToolbar(); return startFishing(); },
+  getFishing:()=>fishing?{phase:fishing.phase,fish:fishing.fish,marker:Math.round(fishing.marker*1000)/1000,zoneStart:fishing.zoneStart,zoneSize:fishing.zoneSize}:null,
+  forceBite:()=>{ if(fishing&&fishing.phase==='wait'){ fishing.biteAt=performance.now(); return true; } return false; },
+  reel:()=>reelPress(),
+  setMarker:x=>{ if(fishing) fishing.marker=x; },
+  setMarkerInZone:()=>{ if(fishing&&fishing.phase==='bar'){ fishing.marker=fishing.zoneStart+fishing.zoneSize/2; return fishing.marker; } return null; },
+  cancelFishing:()=>{ fishing=null; },
+  cook:id=>cook(id),
+  eatItem:id=>eatItem(id),
+  openCook:()=>openCook(),
+  getForage:()=>JSON.parse(JSON.stringify(S.forage)),
+  spawnForage:()=>{ S.forage=spawnForage(); return S.forage.length; },
+  buyAnimal:t=>buyAnimal(t),
+  petAnimal:i=>petAnimal(i),
+  feedAnimal:i=>feedAnimal(i),
+  feedAnimals:()=>{ let n=0; S.animals.forEach((a,i)=>{ if(feedOne(i,true)) n++; }); refreshHUD(); return n; },
+  collectProduce:()=>collectProduce(),
+  getAnimals:()=>JSON.parse(JSON.stringify(S.animals)),
+  getProduce:()=>JSON.parse(JSON.stringify(S.produce)),
+  giveHay:n=>{ S.hay+=(n||1); refreshHUD(); },
+  openAnimals:()=>openAnimals(),
+  teleportToForage:()=>{ if(S.forage.length){ player.x=S.forage[0].x-15; player.y=S.forage[0].y-18; return S.forage[0].item; } return null; },
+  // Batch 4 debug
+  getHouse:()=>({tier:S.houseTier,maxStamina:S.maxStamina,decor:JSON.parse(JSON.stringify(S.decor)),decorOn:JSON.parse(JSON.stringify(S.decorOn)),title:S.title}),
+  buyHouseTier:()=>buyHouseTier(),
+  openHouse:()=>openHouse(),
+  buyDecor:id=>buyDecor(id),
+  giveDecor:id=>giveDecor(id),
+  placeDecor:(id,on)=>placeDecor(id,on),
+  donate:id=>donateItem(id),
+  getCollection:()=>({donated:collectionCount(),total:COLLECTION_IDS.length,pct:collectionPct(),items:JSON.parse(JSON.stringify(S.collection)),milestones:JSON.parse(JSON.stringify(S.collectionMilestones)),title:S.title}),
+  openCollection:()=>openCollection(),
+  getFestival:()=>{ const f=currentFestival(); return {active:!!f,def:f,state:JSON.parse(JSON.stringify(ensureFestivalState()))}; },
+  openFestival:()=>openFestival(),
+  danceWith:vid=>danceWith(vid),
+  startRing:()=>startRingToss(),
+  getRing:()=>ring?{marker:Math.round(ring.marker*1000)/1000,zoneStart:ring.zoneStart,zoneSize:ring.zoneSize}:null,
+  setRingMarker:x=>{ if(ring) ring.marker=x; },
+  setRingMarkerInZone:()=>{ if(ring){ ring.marker=ring.zoneStart+ring.zoneSize/2; return ring.marker; } return null; },
+  throwRing:()=>throwRing(),
+  enterHarvest:id=>enterHarvest(id),
+  lightLantern:i=>lightLantern(i),
+  getLanterns:()=>JSON.parse(JSON.stringify(ensureFestivalState().lanterns)),
+  teleportToLantern:i=>{ player.x=LANTERN_POS[i][0]-15; player.y=LANTERN_POS[i][1]-18; return i; },
+  // Batch 5 debug
+  getTools:()=>JSON.parse(JSON.stringify(S.tools||{})),
+  buyToolUpgrade:id=>buyToolUpgrade(id),
+  toolLevel:id=>toolLevel(id),
+  fishZone:id=>{ const f=FISH[id]; return f?rodZoneFor(f):null; },
+  getTile:(c,r)=>{ const t=S.tiles[tileKey(c,r)]; return t?JSON.parse(JSON.stringify(t)):null; },
+  getFacingTile:()=>facingTile(),
+  getSettings:()=>JSON.parse(JSON.stringify(S.settings)),
+  getAudio:()=>({musicVol:S.settings.musicVol,sfxVol:S.settings.sfxVol,musicGain:musicBus?musicBus.gain.value:null,sfxGain:sfxBus?sfxBus.gain.value:null,hasAC:!!AC}),
+  audioInit:()=>{ audioInit(); return !!AC; },
+  setMusicVol:v=>{ S.settings.musicVol=v; applyVolumes(); saveGame(); },
+  setSfxVol:v=>{ S.settings.sfxVol=v; applyVolumes(); saveGame(); },
+  openPause:()=>{ renderPauseExtras(); openPanel('pauseOv'); },
+  openInv:()=>openInv(),
+  getAchievements:()=>{ const o={}; for(const a of ACHIEVEMENTS) o[a.id]={name:a.name,unlocked:!!S.achievements[a.id],reward:a.reward}; return o; },
+  checkAchievements:()=>checkAchievements(),
+  getStats:()=>statsSnapshot(),
+  setStat:(k,v)=>{ S.stats[k]=v; return checkAchievements(); },
+  setYear:y=>{ S.year=y; refreshHUD(); },
 };
 </script>
 </body>
